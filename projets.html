@@ -3,48 +3,105 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projets académiques - Nely Hasiniaina Diary</title>
+<title>Études de cas - Nely Hasiniaina Diary</title>
 <meta name="description" content="Quatre projets full-stack menés à l'IT University d'Antananarivo : signalement routier, coopérative taxi-brousse, tickets GLPI, RH et paie Dolibarr.">
 <meta name="author" content="Nely Hasiniaina Diary">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c2410c'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
 
 <link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-sun" viewBox="0 0 256 256"><path d="M128,60a68,68,0,1,0,68,68A68.07,68.07,0,0,0,128,60Zm0,120a52,52,0,1,1,52-52A52.06,52.06,0,0,1,128,180ZM120,36V16a8,8,0,0,1,16,0V36a8,8,0,0,1-16,0Zm8,176a8,8,0,0,1,8,8v20a8,8,0,0,1-16,0V220A8,8,0,0,1,128,212ZM43.84,55.16A8,8,0,0,1,55.16,43.84l14.14,14.14A8,8,0,0,1,58,69.3ZM212.16,200.84a8,8,0,1,1-11.32,11.32L186.7,198A8,8,0,0,1,198,186.7ZM36,120a8,8,0,0,1,0,16H16a8,8,0,0,1,0-16Zm204,0a8,8,0,0,1,0,16H220a8,8,0,0,1,0-16ZM58,186.7a8,8,0,0,1,11.31,11.31L55.16,212.16a8,8,0,0,1-11.32-11.32ZM186.7,58a8,8,0,0,1,0-11.31l14.14-14.15a8,8,0,0,1,11.32,11.32L198,58A8,8,0,0,1,186.7,58Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol></svg>
 
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="nav__brand" href="index.html">Nely Hasiniaina Diary</a>
+    <a class="nav__brand" href="index.html">
+      <span class="nav__mark" aria-hidden="true">N</span>
+      Nely Hasiniaina Diary
+    </a>
     <nav class="nav__links" aria-label="Principale">
       <a href="index.html">Accueil</a>
       <a href="index.html#competences">Compétences</a>
       <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#contact">Contact</a>
       <a class="btn btn--primary nav__cta" href="assets/cv-nely-hasiniaina-diary.pdf" download>
         <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
         Télécharger mon CV
       </a>
+      <button class="tgl" type="button" data-theme-toggle aria-label="Changer de thème">
+        <svg class="icon tgl__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon tgl__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
     </nav>
   </div>
 </header>
 
+<div class="menu" id="menu">
+  <ul class="menu__links">
+    <li style="--i:0"><a href="index.html">Accueil <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:1"><a href="index.html#competences">Compétences <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:2"><a href="index.html#parcours">Parcours <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:3"><a href="index.html#contact">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+  </ul>
+  <div class="menu__foot">
+    <a class="btn btn--primary" style="--i:4" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+      <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
+      Télécharger mon CV
+    </a>
+    <p class="menu__meta mono" style="--i:5">hasiniaina.nely@gmail.com</p>
+  </div>
+</div>
+
 <main id="main">
+
+  <section class="wrap pageh">
+    <h1 class="ld">Études de cas</h1>
+    <p class="lead ld" style="--d:100ms">
+      Quatre projets full-stack menés à l'IT University d'Antananarivo, chacun
+      livré avec son modèle de données, son API et ses écrans. Sélectionnez un
+      projet pour en voir le détail.
+    </p>
+  </section>
+
+  <div class="jumpbar">
+    <div class="wrap">
+      <ul class="jump">
+        <li><a href="#signalement-routier">Signalement routier</a></li>
+        <li><a href="#taxi-brousse">Taxi-brousse</a></li>
+        <li><a href="#glpi">Tickets GLPI</a></li>
+        <li><a href="#rh-paie">RH &amp; paie</a></li>
+      </ul>
+    </div>
+  </div>
+
   <section class="proj" id="signalement-routier">
     <div class="wrap">
       <h2 class="rv">Signalement routier</h2>
       <p class="proj__desc rv">
-        Plateforme web et mobile de signalement des incidents et de l'état des routes.
-        Les usagers déclarent un incident depuis leur position ; les administrateurs
-        suivent et traitent les signalements depuis un tableau de bord.
+        Plateforme web et mobile de signalement des incidents et de l'état des
+        routes. Les usagers déclarent un incident depuis leur position, les
+        administrateurs le suivent et le traitent depuis un tableau de bord.
       </p>
       <ul class="feat rv" style="--d:60ms">
         <li>Carte interactive des signalements</li>
@@ -64,10 +121,10 @@
       </div>
       <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Signalement routier">
         <div class="carousel__track">
-          <img src="assets/captures/s1.png" width="1200" height="750" alt="Capture provisoire : carte des incidents" loading="lazy" decoding="async">
-          <img src="assets/captures/s2.png" width="1200" height="750" alt="Capture provisoire : tableau de bord administrateur" loading="lazy" decoding="async">
-          <img src="assets/captures/s3.png" width="1200" height="750" alt="Capture provisoire : application mobile" loading="lazy" decoding="async">
-          <img src="assets/captures/s4.png" width="1200" height="750" alt="Capture provisoire : application mobile" loading="lazy" decoding="async">
+          <img src="assets/captures/s1.png" width="1200" height="750" alt="Carte des incidents" loading="lazy" decoding="async">
+          <img src="assets/captures/s2.png" width="1200" height="750" alt="Tableau de bord administrateur" loading="lazy" decoding="async">
+          <img src="assets/captures/s3.png" width="1200" height="750" alt="Application mobile, déclaration d'un incident" loading="lazy" decoding="async">
+          <img src="assets/captures/s4.png" width="1200" height="750" alt="Application mobile, suivi des signalements" loading="lazy" decoding="async">
         </div>
         <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
           <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -75,7 +132,10 @@
         <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </button>
-        <div class="carousel__dots"></div>
+        <div class="carousel__foot">
+          <div class="carousel__dots"></div>
+          <p class="carousel__count mono" data-count>1 / 4</p>
+        </div>
       </div>
     </div>
   </section>
@@ -84,9 +144,9 @@
     <div class="wrap">
       <h2 class="rv">Coopérative taxi-brousse</h2>
       <p class="proj__desc rv">
-        Application de gestion d'une coopérative de transport : les agents enregistrent
-        les réservations, affectent les passagers aux trajets et suivent les paiements,
-        sur un modèle relationnel complet.
+        Application de gestion d'une coopérative de transport : les agents
+        enregistrent les réservations, affectent les passagers aux trajets et
+        suivent les paiements, sur un modèle relationnel complet.
       </p>
       <ul class="feat rv" style="--d:60ms">
         <li>Gestion des réservations</li>
@@ -105,11 +165,11 @@
       </div>
       <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Coopérative taxi-brousse">
         <div class="carousel__track">
-          <img src="assets/captures/t.png" width="1200" height="750" alt="Capture provisoire : liste des réservations" loading="lazy" decoding="async">
-          <img src="assets/captures/t1.png" width="1200" height="750" alt="Capture provisoire : planification des trajets" loading="lazy" decoding="async">
-          <img src="assets/captures/t2.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
-          <img src="assets/captures/t3.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
-          <img src="assets/captures/t4.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
+          <img src="assets/captures/t.png" width="1200" height="750" alt="Liste des réservations" loading="lazy" decoding="async">
+          <img src="assets/captures/t1.png" width="1200" height="750" alt="Planification des trajets" loading="lazy" decoding="async">
+          <img src="assets/captures/t2.png" width="1200" height="750" alt="Suivi des paiements" loading="lazy" decoding="async">
+          <img src="assets/captures/t3.png" width="1200" height="750" alt="Détail d'une réservation" loading="lazy" decoding="async">
+          <img src="assets/captures/t4.png" width="1200" height="750" alt="Écran d'administration" loading="lazy" decoding="async">
         </div>
         <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
           <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -117,7 +177,10 @@
         <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </button>
-        <div class="carousel__dots"></div>
+        <div class="carousel__foot">
+          <div class="carousel__dots"></div>
+          <p class="carousel__count mono" data-count>1 / 5</p>
+        </div>
       </div>
     </div>
   </section>
@@ -126,9 +189,9 @@
     <div class="wrap">
       <h2 class="rv">Tickets &amp; inventaire GLPI</h2>
       <p class="proj__desc rv">
-        Application full-stack construite sur l'API REST de GLPI : les tickets du
-        support se gèrent en Kanban, l'inventaire du parc IT se consulte et s'alimente
-        par import transactionnel de fichiers CSV et ZIP.
+        Application full-stack construite sur l'API REST de GLPI : les tickets
+        du support se gèrent en Kanban, l'inventaire du parc IT se consulte et
+        s'alimente par import transactionnel de fichiers CSV et ZIP.
       </p>
       <ul class="feat rv" style="--d:60ms">
         <li>Tickets en Kanban</li>
@@ -146,10 +209,10 @@
       </div>
       <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Tickets et inventaire GLPI">
         <div class="carousel__track">
-          <img src="assets/captures/ticket1.png" width="1200" height="750" alt="Capture provisoire : Kanban des tickets" loading="lazy" decoding="async">
-          <img src="assets/captures/ticket2.png" width="1200" height="750" alt="Capture provisoire : inventaire du parc" loading="lazy" decoding="async">
-          <img src="assets/captures/ticket3.png" width="1200" height="750" alt="Capture provisoire : import CSV/ZIP" loading="lazy" decoding="async">
-          <img src="assets/captures/ticket4.png" width="1200" height="750" alt="Capture provisoire : import CSV/ZIP" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket1.png" width="1200" height="750" alt="Kanban des tickets" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket2.png" width="1200" height="750" alt="Inventaire du parc" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket3.png" width="1200" height="750" alt="Import CSV et ZIP" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket4.png" width="1200" height="750" alt="Détail d'un ticket" loading="lazy" decoding="async">
         </div>
         <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
           <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -157,18 +220,22 @@
         <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </button>
-        <div class="carousel__dots"></div>
+        <div class="carousel__foot">
+          <div class="carousel__dots"></div>
+          <p class="carousel__count mono" data-count>1 / 4</p>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="proj" id="rh-paie">
     <div class="wrap">
-      <h2 class="rv">RH &amp; paie Dolibarr</h2>
+      <h2 class="rv">RH &amp; paie sur Dolibarr</h2>
       <p class="proj__desc rv">
-        Application RH et paie intégrée à l'ERP Dolibarr : les salaires se calculent
-        jour par jour en tenant compte des jours fériés et des majorations, et les
-        données s'importent par lots CSV et ZIP de façon transactionnelle.
+        Application RH et paie intégrée à l'ERP Dolibarr : les salaires se
+        calculent jour par jour en tenant compte des jours fériés et des
+        majorations, et les données s'importent par lots CSV et ZIP de façon
+        transactionnelle.
       </p>
       <ul class="feat rv" style="--d:60ms">
         <li>Calcul des salaires jour par jour</li>
@@ -187,10 +254,10 @@
       </div>
       <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet RH et paie Dolibarr">
         <div class="carousel__track">
-          <img src="assets/captures/glpi1.png" width="1200" height="750" alt="Capture provisoire : calcul de paie" loading="lazy" decoding="async">
-          <img src="assets/captures/glpi2.png" width="1200" height="750" alt="Capture provisoire : fiches salariés" loading="lazy" decoding="async">
-          <img src="assets/captures/glpi3.png" width="1200" height="750" alt="Capture provisoire : import Dolibarr" loading="lazy" decoding="async">
-          <img src="assets/captures/glpi4.png" width="1200" height="750" alt="Capture provisoire : import Dolibarr" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi1.png" width="1200" height="750" alt="Calcul de paie" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi2.png" width="1200" height="750" alt="Fiches salariés" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi3.png" width="1200" height="750" alt="Import Dolibarr" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi4.png" width="1200" height="750" alt="Suivi des paiements de salaires" loading="lazy" decoding="async">
         </div>
         <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
           <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
@@ -198,7 +265,10 @@
         <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
           <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </button>
-        <div class="carousel__dots"></div>
+        <div class="carousel__foot">
+          <div class="carousel__dots"></div>
+          <p class="carousel__count mono" data-count>1 / 4</p>
+        </div>
       </div>
     </div>
   </section>
@@ -208,7 +278,9 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <p class="mono">© <span id="yr">2026</span> Nely Hasiniaina Diary</p>
-    <p class="mono">Antananarivo</p>
+    <a class="foot__top" href="index.html">
+      Retour à l'accueil <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </a>
   </div>
 </footer>
 

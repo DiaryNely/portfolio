@@ -3,55 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nely Hasiniaina Diary - Developpeur web</title>
-<meta name="description" content="Etudiant en licence informatique a Antananarivo. Java, Spring Boot, Vue.js, PostgreSQL. En recherche d'un stage en developpement logiciel.">
+<title>Nely Hasiniaina Diary - Développeur web full-stack</title>
+<meta name="description" content="Étudiant en troisième année d'informatique à Antananarivo. Java, Spring Boot, Vue.js, PostgreSQL. Disponible pour un stage en développement logiciel.">
 <meta name="author" content="Nely Hasiniaina Diary">
-<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nely Hasiniaina Diary - Developpeur web">
-<meta property="og:description" content="Etudiant en licence informatique a Antananarivo. En recherche d'un stage en developpement logiciel.">
+<meta property="og:title" content="Nely Hasiniaina Diary - Développeur web full-stack">
+<meta property="og:description" content="Étudiant en troisième année d'informatique à Antananarivo. Disponible pour un stage en développement logiciel.">
 <meta property="og:image" content="assets/diary.png">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c2410c'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
 
 <link rel="preload" href="assets/diary.png" as="image" fetchpriority="high">
 <link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/styles.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-sun" viewBox="0 0 256 256"><path d="M128,60a68,68,0,1,0,68,68A68.07,68.07,0,0,0,128,60Zm0,120a52,52,0,1,1,52-52A52.06,52.06,0,0,1,128,180ZM120,36V16a8,8,0,0,1,16,0V36a8,8,0,0,1-16,0Zm8,176a8,8,0,0,1,8,8v20a8,8,0,0,1-16,0V220A8,8,0,0,1,128,212ZM43.84,55.16A8,8,0,0,1,55.16,43.84l14.14,14.14A8,8,0,0,1,58,69.3ZM212.16,200.84a8,8,0,1,1-11.32,11.32L186.7,198A8,8,0,0,1,198,186.7ZM36,120a8,8,0,0,1,0,16H16a8,8,0,0,1,0-16Zm204,0a8,8,0,0,1,0,16H220a8,8,0,0,1,0-16ZM58,186.7a8,8,0,0,1,11.31,11.31L55.16,212.16a8,8,0,0,1-11.32-11.32ZM186.7,58a8,8,0,0,1,0-11.31l14.14-14.15a8,8,0,0,1,11.32,11.32L198,58A8,8,0,0,1,186.7,58Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol></svg>
 
 <a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="nav__brand" href="#top">Nely Hasiniaina Diary</a>
+    <a class="nav__brand" href="#top">
+      <span class="nav__mark" aria-hidden="true">N</span>
+      Nely Hasiniaina Diary
+    </a>
     <nav class="nav__links" aria-label="Principale">
       <a href="#projets">Projets</a>
       <a href="#competences">Compétences</a>
       <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
       <a class="btn btn--primary nav__cta" href="assets/cv-nely-hasiniaina-diary.pdf" download>
         <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
         Télécharger mon CV
       </a>
+      <button class="tgl" type="button" data-theme-toggle aria-label="Changer de thème">
+        <svg class="icon tgl__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="icon tgl__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span>
+      </button>
     </nav>
   </div>
 </header>
 
+<div class="menu" id="menu">
+  <ul class="menu__links">
+    <li style="--i:0"><a href="#projets">Projets <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:1"><a href="#competences">Compétences <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:2"><a href="#parcours">Parcours <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+    <li style="--i:3"><a href="#contact">Contact <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></li>
+  </ul>
+  <div class="menu__foot">
+    <a class="btn btn--primary" style="--i:4" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+      <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
+      Télécharger mon CV
+    </a>
+    <p class="menu__meta mono" style="--i:5">hasiniaina.nely@gmail.com</p>
+  </div>
+</div>
+
 <main id="main">
 
-  <section class="wrap hero" id="top">
+  <section class="wrap hero" id="top" data-hero-3d>
+    <div class="hero__canvas" aria-hidden="true"></div>
     <div>
-      <h1 class="rv">Je construis des applications web de bout en bout.</h1>
-      <p class="lead rv" style="--d:80ms">
-        Étudiant en licence informatique à Antananarivo, en recherche d'un stage en développement logiciel.
+      <h1>
+        <span class="hl"><span class="hl__in" style="--d:90ms">Des applications web <em>complètes</em>,</span></span>
+        <span class="hl"><span class="hl__in" style="--d:180ms">du modèle de données à l'écran.</span></span>
+      </h1>
+      <p class="lead ld" style="--d:320ms">
+        Étudiant en troisième année d'informatique à Antananarivo, je cherche
+        un stage en développement logiciel pour construire des produits réels.
       </p>
-      <div class="hero__cta rv" style="--d:160ms">
+      <div class="hero__cta ld" style="--d:430ms">
         <a class="btn btn--primary" href="assets/cv-nely-hasiniaina-diary.pdf" download>
           <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
           Télécharger mon CV
@@ -59,65 +100,90 @@
         <a class="btn btn--ghost" href="#projets">Voir les projets</a>
       </div>
     </div>
-    <figure class="hero__fig rv" style="--d:220ms">
-      <img src="assets/diary.png" width="1122" height="1402" alt="Portrait de Nely Hasiniaina Diary" fetchpriority="high" decoding="async">
+    <figure class="hero__fig ld" style="--d:240ms">
+      <div class="hero__tilt" data-tilt>
+        <img src="assets/diary.png" width="1122" height="1402" alt="Portrait de Nely Hasiniaina Diary" fetchpriority="high" decoding="async">
+      </div>
     </figure>
   </section>
 
+  <div class="marq" aria-label="Technologies utilisées">
+    <div class="marq__track">
+      <ul>
+        <li>Java</li><li>Spring Boot</li><li>Vue.js</li><li>PostgreSQL</li>
+        <li>Node.js</li><li>PHP</li><li>Pinia</li><li>Ionic</li>
+        <li>SQLite</li><li>API REST</li><li>Git</li><li>UML</li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Java</li><li>Spring Boot</li><li>Vue.js</li><li>PostgreSQL</li>
+        <li>Node.js</li><li>PHP</li><li>Pinia</li><li>Ionic</li>
+        <li>SQLite</li><li>API REST</li><li>Git</li><li>UML</li>
+      </ul>
+    </div>
+  </div>
+
   <section class="statement">
     <div class="wrap statement__in">
-      <p class="rv">Je mène un projet du modèle de données jusqu'à l'écran.</p>
-      <p class="rv" style="--d:80ms">
-        Troisième année de licence en informatique à l'IT University d'Antananarivo. Curieux, rigoureux
-        et habitué au travail en équipe sous Git flow. Je cherche un stage qui mette ces acquis
-        à l'épreuve sur des projets réels.
+      <p class="statement__big rv">
+        Je mène chaque projet de bout en bout : le modèle de données, l'API, puis l'interface.
+      </p>
+      <p class="statement__sub rv" style="--d:100ms">
+        Quatre projets full-stack menés à l'IT University d'Antananarivo, en équipe
+        et sous Git flow. Je préfère livrer des fonctionnalités complètes et testées
+        plutôt que des maquettes prometteuses.
       </p>
     </div>
   </section>
 
   <section class="projects" id="projets">
     <div class="wrap">
-      <h2 class="h-sect rv">Projets académiques</h2>
+      <div class="projects__head">
+        <h2 class="h-sect rv">Projets académiques</h2>
+        <a class="projects__all rv" style="--d:100ms" href="projets.html">
+          Toutes les études de cas
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </a>
+      </div>
       <div class="bento">
 
-        <a class="card card--grid rv" href="projets.html#signalement-routier">
-          <svg class="icon card__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          <h3 class="card__title">Signalement routier</h3>
-          <p class="card__desc">
-            Plateforme de signalement des incidents et de l'état des routes, avec carte,
-            géolocalisation et tableau de bord administrateur.
+        <a class="pcard pcard--grid rv" data-tilt3d href="projets.html#signalement-routier">
+          <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <h3 class="pcard__title">Signalement routier</h3>
+          <p class="pcard__desc">
+            Les usagers déclarent les incidents depuis leur position, les
+            administrateurs les traitent sur une carte en temps réel.
           </p>
-          <p class="card__stack mono">Java, Spring Boot, PostgreSQL, Firebase, Ionic, Vue.js</p>
+          <p class="pcard__meta mono">Java, Spring Boot, PostgreSQL, Ionic, Vue.js</p>
         </a>
 
-        <a class="card card--wash rv" style="--d:80ms" href="projets.html#glpi">
-          <svg class="icon card__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          <h3 class="card__title">Tickets &amp; inventaire GLPI</h3>
-          <p class="card__desc">
-            Application bâtie sur l'API REST de GLPI : tickets en Kanban, inventaire et
-            import transactionnel CSV/ZIP.
+        <a class="pcard pcard--wash rv" style="--d:90ms" data-tilt3d href="projets.html#glpi">
+          <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <h3 class="pcard__title">Tickets &amp; inventaire GLPI</h3>
+          <p class="pcard__desc">
+            Le support gère ses tickets en Kanban et alimente l'inventaire du
+            parc par imports CSV et ZIP transactionnels.
           </p>
-          <p class="card__stack mono">Vue 3, Node.js, Express, SQLite, API GLPI</p>
+          <p class="pcard__meta mono">Vue 3, Node.js, Express, SQLite</p>
         </a>
 
-        <a class="card rv" style="--d:80ms" href="projets.html#taxi-brousse">
-          <svg class="icon card__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          <h3 class="card__title">Coopérative taxi-brousse</h3>
-          <p class="card__desc">
-            Réservations, trajets et paiements d'une coopérative de transport, avec modèle
-            relationnel et écrans d'administration.
+        <a class="pcard rv" data-tilt3d href="projets.html#taxi-brousse">
+          <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <h3 class="pcard__title">Coopérative taxi-brousse</h3>
+          <p class="pcard__desc">
+            Réservations, trajets et paiements d'une coopérative de transport,
+            administrés sur un modèle relationnel complet.
           </p>
-          <p class="card__stack mono">Java, Spring Boot, Thymeleaf, PostgreSQL</p>
+          <p class="pcard__meta mono">Java, Spring Boot, Thymeleaf, PostgreSQL</p>
         </a>
 
-        <a class="card card--ink rv" style="--d:160ms" href="projets.html#rh-paie">
-          <svg class="icon card__go" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-          <h3 class="card__title">RH &amp; paie sur Dolibarr</h3>
-          <p class="card__desc">
-            Module RH intégré à l'ERP Dolibarr : calcul des salaires jour par jour avec jours
-            fériés et majorations, et import transactionnel CSV/ZIP.
+        <a class="pcard pcard--ink rv" style="--d:90ms" data-tilt3d href="projets.html#rh-paie">
+          <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          <h3 class="pcard__title">RH &amp; paie sur Dolibarr</h3>
+          <p class="pcard__desc">
+            La paie se calcule jour par jour, jours fériés et majorations
+            compris, directement dans l'ERP Dolibarr.
           </p>
-          <p class="card__stack mono">Vue 3, Pinia, Express, SQLite, Dolibarr</p>
+          <p class="pcard__meta mono">Vue 3, Pinia, Express, Dolibarr</p>
         </a>
 
       </div>
@@ -156,67 +222,76 @@
     <div class="wrap">
       <h2 class="h-sect rv">Parcours</h2>
 
-      <div class="path__edu rv">
-        <ol class="tl">
-          <li>
-            <p class="tl__when mono">2023 - PRÉSENT</p>
-            <p class="tl__what">Licence en informatique</p>
-            <p class="tl__where">IT University, Antananarivo</p>
-          </li>
-          <li>
-            <p class="tl__when mono">2023</p>
-            <p class="tl__what">Baccalauréat scientifique, mention Bien</p>
-            <p class="tl__where">Lycée Sainte Chantal Soanierana</p>
-          </li>
-        </ol>
-      </div>
+      <div class="path__grid">
+        <div class="rv">
+          <h3 class="path__sub">Formation</h3>
+          <ol class="tl">
+            <li>
+              <p class="tl__when mono">2023 - PRÉSENT</p>
+              <p class="tl__what">Licence en informatique</p>
+              <p class="tl__where">IT University, Antananarivo</p>
+            </li>
+            <li>
+              <p class="tl__when mono">2023</p>
+              <p class="tl__what">Baccalauréat scientifique (D), mention Bien</p>
+              <p class="tl__where">Lycée Sainte Chantal Soanierana</p>
+            </li>
+          </ol>
+        </div>
 
-      <div class="path__perso rv" style="--d:80ms">
-        <h3>Projets personnels</h3>
-        <ul class="plist">
-              <li>
+        <div class="rv" style="--d:100ms">
+          <h3 class="path__sub">Projets personnels</h3>
+          <ul class="plist">
+            <li>
+              <div class="plist__top">
                 <h4 class="plist__name">Fianakaviana</h4>
-                <p class="plist__desc">
-                  Visualisation et gestion d'arbres généalogiques multi-familles : personnes, relations
-                  et statistiques.
-                </p>
-                <p class="plist__stack mono">Vue 3, Vite, Node.js, JSON</p>
-                <p class="plist__links">
-                  <a href="https://fianakaviana.onrender.com" target="_blank" rel="noopener">
-                    Démo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                  </a>
-                  <a href="https://github.com/DiaryNely/fianakaviana" target="_blank" rel="noopener">
-                    Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                  </a>
-                </p>
-              </li>
-              <li>
+                <p class="plist__stack mono">Vue 3, Vite, Node.js</p>
+              </div>
+              <p class="plist__desc">
+                Arbres généalogiques multi-familles : personnes, relations et
+                statistiques, visualisés et gérés dans le navigateur.
+              </p>
+              <p class="plist__links">
+                <a href="https://fianakaviana.onrender.com/famille/test/arbre" target="_blank" rel="noopener">
+                  Démo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+                <a href="https://github.com/DiaryNely/fianakaviana" target="_blank" rel="noopener">
+                  Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </p>
+            </li>
+            <li>
+              <div class="plist__top">
                 <h4 class="plist__name">jeuPoint</h4>
-                <p class="plist__desc">
-                  Jeu de plateau à deux joueurs : aligner 5 points, un canon détruit ceux
-                  de l'adversaire.
-                </p>
-                <p class="plist__stack mono">C#, Windows Forms, .NET 10, PostgreSQL</p>
-                <p class="plist__links">
-                  <a href="https://github.com/DiaryNely/jeu-de-point" target="_blank" rel="noopener">
-                    Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                  </a>
-                </p>
-              </li>
-              <li>
+                <p class="plist__stack mono">C#, Windows Forms, PostgreSQL</p>
+              </div>
+              <p class="plist__desc">
+                Jeu de plateau à deux joueurs : aligner cinq points pour marquer,
+                pendant qu'un canon détruit ceux de l'adversaire.
+              </p>
+              <p class="plist__links">
+                <a href="https://github.com/DiaryNely/jeu-de-point" target="_blank" rel="noopener">
+                  Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </p>
+            </li>
+            <li>
+              <div class="plist__top">
                 <h4 class="plist__name">Échec-Pong</h4>
-                <p class="plist__desc">
-                  Pong croisé aux échecs, joué à deux en réseau : le premier joueur dont
-                  le roi tombe a perdu.
-                </p>
-                <p class="plist__stack mono">Java 11, JavaFX, TCP, EJB/WildFly, PostgreSQL</p>
-                <p class="plist__links">
-                  <a href="https://github.com/DiaryNely/jeu" target="_blank" rel="noopener">
-                    Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
-                  </a>
-                </p>
-              </li>
-        </ul>
+                <p class="plist__stack mono">Java, JavaFX, TCP, WildFly</p>
+              </div>
+              <p class="plist__desc">
+              Ping Pong croisé aux échecs, joué à deux en réseau : la partie se
+                termine quand le roi d'un joueur tombe.
+              </p>
+              <p class="plist__links">
+                <a href="https://github.com/DiaryNely/jeu" target="_blank" rel="noopener">
+                  Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                </a>
+              </p>
+            </li>
+          </ul>
+        </div>
       </div>
 
     </div>
@@ -224,17 +299,17 @@
 
   <section class="contact" id="contact">
     <div class="wrap">
-      <h2 class="rv">Disponible pour un stage.</h2>
-      <p class="lead rv" style="--d:80ms">
-        Un projet, une question ou une opportunité de stage ? Écrivez-moi, je réponds vite.
+      <h2 class="rv">Construisons quelque chose.</h2>
+      <p class="lead rv" style="--d:90ms">
+        Un stage, un projet, une question : écrivez-moi, je réponds rapidement.
       </p>
-      <div class="rv" style="--d:160ms">
+      <div class="rv" style="--d:180ms">
         <a class="btn btn--primary" href="mailto:hasiniaina.nely@gmail.com">
-          Me contacter <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          M'écrire <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
         </a>
       </div>
 
-      <ul class="chan rv" style="--d:220ms">
+      <ul class="chan rv" style="--d:260ms">
         <li>
           <a href="mailto:hasiniaina.nely@gmail.com">
             <svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg>
@@ -268,10 +343,13 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <p class="mono">© <span id="yr">2026</span> Nely Hasiniaina Diary</p>
-    <p class="mono">Antananarivo</p>
+    <a class="foot__top" href="#top">
+      Haut de page <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+    </a>
   </div>
 </footer>
 
 <script src="assets/main.js" defer></script>
+<script type="module" src="assets/hero3d.js"></script>
 </body>
 </html>
