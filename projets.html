@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projets académiques - Nely Hasiniaina Diary</title>
+<meta name="description" content="Quatre projets full-stack menés à l'IT University d'Antananarivo : signalement routier, coopérative taxi-brousse, tickets GLPI, RH et paie Dolibarr.">
+<meta name="author" content="Nely Hasiniaina Diary">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c2410c'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
+
+<link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol></svg>
+
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="index.html">Nely Hasiniaina Diary</a>
+    <nav class="nav__links" aria-label="Principale">
+      <a href="index.html">Accueil</a>
+      <a href="index.html#competences">Compétences</a>
+      <a href="index.html#parcours">Parcours</a>
+      <a class="btn btn--primary nav__cta" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+        <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
+        Télécharger mon CV
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="proj" id="signalement-routier">
+    <div class="wrap">
+      <h2 class="rv">Signalement routier</h2>
+      <p class="proj__desc rv">
+        Plateforme web et mobile de signalement des incidents et de l'état des routes.
+        Les usagers déclarent un incident depuis leur position ; les administrateurs
+        suivent et traitent les signalements depuis un tableau de bord.
+      </p>
+      <ul class="feat rv" style="--d:60ms">
+        <li>Carte interactive des signalements</li>
+        <li>Géolocalisation des incidents à la déclaration</li>
+        <li>Suivi de l'état des routes</li>
+        <li>Tableau de bord administrateur</li>
+        <li>Application mobile Ionic et interface web Vue.js</li>
+        <li>Notifications via Firebase</li>
+      </ul>
+      <div class="proj__meta rv" style="--d:120ms">
+        <p class="proj__stack mono">Java, Spring Boot, PostgreSQL, Firebase, Ionic, Vue.js</p>
+        <p class="plist__links">
+          <a href="https://github.com/DiaryNely/gestion-signalement-routier" target="_blank" rel="noopener">
+            Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </p>
+      </div>
+      <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Signalement routier">
+        <div class="carousel__track">
+          <img src="assets/captures/s1.png" width="1200" height="750" alt="Capture provisoire : carte des incidents" loading="lazy" decoding="async">
+          <img src="assets/captures/s2.png" width="1200" height="750" alt="Capture provisoire : tableau de bord administrateur" loading="lazy" decoding="async">
+          <img src="assets/captures/s3.png" width="1200" height="750" alt="Capture provisoire : application mobile" loading="lazy" decoding="async">
+          <img src="assets/captures/s4.png" width="1200" height="750" alt="Capture provisoire : application mobile" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+          <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <div class="carousel__dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="taxi-brousse">
+    <div class="wrap">
+      <h2 class="rv">Coopérative taxi-brousse</h2>
+      <p class="proj__desc rv">
+        Application de gestion d'une coopérative de transport : les agents enregistrent
+        les réservations, affectent les passagers aux trajets et suivent les paiements,
+        sur un modèle relationnel complet.
+      </p>
+      <ul class="feat rv" style="--d:60ms">
+        <li>Gestion des réservations</li>
+        <li>Planification des trajets</li>
+        <li>Suivi des paiements</li>
+        <li>Modèle relationnel PostgreSQL</li>
+        <li>Écrans d'administration en Thymeleaf</li>
+      </ul>
+      <div class="proj__meta rv" style="--d:120ms">
+        <p class="proj__stack mono">Java, Spring Boot, Thymeleaf, PostgreSQL</p>
+        <p class="plist__links">
+          <a href="https://github.com/DiaryNely/gestion-reservation-trajet" target="_blank" rel="noopener">
+            Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </p>
+      </div>
+      <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Coopérative taxi-brousse">
+        <div class="carousel__track">
+          <img src="assets/captures/t.png" width="1200" height="750" alt="Capture provisoire : liste des réservations" loading="lazy" decoding="async">
+          <img src="assets/captures/t1.png" width="1200" height="750" alt="Capture provisoire : planification des trajets" loading="lazy" decoding="async">
+          <img src="assets/captures/t2.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
+          <img src="assets/captures/t3.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
+          <img src="assets/captures/t4.png" width="1200" height="750" alt="Capture provisoire : suivi des paiements" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+          <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <div class="carousel__dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="glpi">
+    <div class="wrap">
+      <h2 class="rv">Tickets &amp; inventaire GLPI</h2>
+      <p class="proj__desc rv">
+        Application full-stack construite sur l'API REST de GLPI : les tickets du
+        support se gèrent en Kanban, l'inventaire du parc IT se consulte et s'alimente
+        par import transactionnel de fichiers CSV et ZIP.
+      </p>
+      <ul class="feat rv" style="--d:60ms">
+        <li>Tickets en Kanban</li>
+        <li>Inventaire du parc IT</li>
+        <li>Import transactionnel CSV et ZIP</li>
+        <li>Intégration API REST GLPI, v1 et OAuth2</li>
+      </ul>
+      <div class="proj__meta rv" style="--d:120ms">
+        <p class="proj__stack mono">Vue 3, Node.js, Express, SQLite, API GLPI</p>
+        <p class="plist__links">
+          <a href="https://github.com/DiaryNely/glpi-ticket" target="_blank" rel="noopener">
+            Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </p>
+      </div>
+      <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Tickets et inventaire GLPI">
+        <div class="carousel__track">
+          <img src="assets/captures/ticket1.png" width="1200" height="750" alt="Capture provisoire : Kanban des tickets" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket2.png" width="1200" height="750" alt="Capture provisoire : inventaire du parc" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket3.png" width="1200" height="750" alt="Capture provisoire : import CSV/ZIP" loading="lazy" decoding="async">
+          <img src="assets/captures/ticket4.png" width="1200" height="750" alt="Capture provisoire : import CSV/ZIP" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+          <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <div class="carousel__dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj" id="rh-paie">
+    <div class="wrap">
+      <h2 class="rv">RH &amp; paie Dolibarr</h2>
+      <p class="proj__desc rv">
+        Application RH et paie intégrée à l'ERP Dolibarr : les salaires se calculent
+        jour par jour en tenant compte des jours fériés et des majorations, et les
+        données s'importent par lots CSV et ZIP de façon transactionnelle.
+      </p>
+      <ul class="feat rv" style="--d:60ms">
+        <li>Calcul des salaires jour par jour</li>
+        <li>Prise en compte des jours fériés et majorations</li>
+        <li>Import transactionnel CSV et ZIP</li>
+        <li>Intégration à l'ERP Dolibarr</li>
+        <li>État applicatif centralisé avec Pinia</li>
+      </ul>
+      <div class="proj__meta rv" style="--d:120ms">
+        <p class="proj__stack mono">Vue 3, Pinia, Express, SQLite, Dolibarr</p>
+        <p class="plist__links">
+          <a href="https://github.com/DiaryNely/hr-dolibarr-payments" target="_blank" rel="noopener">
+            Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </p>
+      </div>
+      <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet RH et paie Dolibarr">
+        <div class="carousel__track">
+          <img src="assets/captures/glpi1.png" width="1200" height="750" alt="Capture provisoire : calcul de paie" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi2.png" width="1200" height="750" alt="Capture provisoire : fiches salariés" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi3.png" width="1200" height="750" alt="Capture provisoire : import Dolibarr" loading="lazy" decoding="async">
+          <img src="assets/captures/glpi4.png" width="1200" height="750" alt="Capture provisoire : import Dolibarr" loading="lazy" decoding="async">
+        </div>
+        <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+          <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <div class="carousel__dots"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p class="mono">© <span id="yr">2026</span> Nely Hasiniaina Diary</p>
+    <p class="mono">Antananarivo</p>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
