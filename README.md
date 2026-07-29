@@ -9,6 +9,18 @@ en détail sur le site.
 
 **[Télécharger mon CV (PDF)](assets/cv-nely-hasiniaina-diary.pdf)**
 
+## Le site
+
+Le portfolio se présente comme une fenêtre de navigateur : les sections **À propos**,
+**Projets** et **Contact** sont des onglets, chaque projet s'ouvre dans son propre onglet,
+et la barre d'adresse, la palette de commandes (`Ctrl` + `K`) et les raccourcis clavier
+reproduisent l'expérience d'un vrai navigateur. Scène 3D d'accueil en WebGL (Three.js),
+thème clair/sombre, réordonnancement des onglets au glisser, restauration de session.
+
+Aucune étape de build : ouvrir `index.html` suffit (un simple serveur statique évite les
+restrictions de module sur `file://`, par exemple `py -3 -m http.server`). L'ancienne
+version linéaire du portfolio reste consultable dans [`v1/`](v1/index.html).
+
 ## Ce qu'il faut retenir
 
 - **7 projets menés de bout en bout**, du schéma de base de données à l'interface.

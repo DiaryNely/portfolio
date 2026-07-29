@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nely Hasiniaina Diary - Portfolio</title>
+<meta name="description" content="Portfolio de Nely Hasiniaina Diary, étudiant en informatique à Antananarivo, présenté comme un navigateur : onglets À propos, Projets et Contact.">
+<meta name="author" content="Nely Hasiniaina Diary">
+<meta name="theme-color" content="#e8ecf4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nely Hasiniaina Diary - Portfolio">
+<meta property="og:description" content="Portfolio interactif façon navigateur. Étudiant en informatique à Antananarivo, disponible pour un stage.">
+<meta property="og:image" content="assets/diary.png">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
+
+<link rel="preload" href="assets/diary.png" as="image" fetchpriority="high">
+<link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css">
+<noscript><style>.panel{display:block!important}.win__bar,.toolbar,.bookmarks,.pal,.ctx,.keys{display:none!important}.proj__back{display:none!important}</style></noscript>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add("js");
+  try {
+    var t = localStorage.getItem("theme");
+    if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-phone" viewBox="0 0 256 256"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol><symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol><symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol><symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol><symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-sun" viewBox="0 0 256 256"><path d="M128,60a68,68,0,1,0,68,68A68.07,68.07,0,0,0,128,60Zm0,120a52,52,0,1,1,52-52A52.06,52.06,0,0,1,128,180ZM120,36V16a8,8,0,0,1,16,0V36a8,8,0,0,1-16,0Zm8,176a8,8,0,0,1,8,8v20a8,8,0,0,1-16,0V220A8,8,0,0,1,128,212ZM43.84,55.16A8,8,0,0,1,55.16,43.84l14.14,14.14A8,8,0,0,1,58,69.3ZM212.16,200.84a8,8,0,1,1-11.32,11.32L186.7,198A8,8,0,0,1,198,186.7ZM36,120a8,8,0,0,1,0,16H16a8,8,0,0,1,0-16Zm204,0a8,8,0,0,1,0,16H220a8,8,0,0,1,0-16ZM58,186.7a8,8,0,0,1,11.31,11.31L55.16,212.16a8,8,0,0,1-11.32-11.32ZM186.7,58a8,8,0,0,1,0-11.31l14.14-14.15a8,8,0,0,1,11.32,11.32L198,58A8,8,0,0,1,186.7,58Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-lock" viewBox="0 0 256 256"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208Z"/></symbol><symbol id="i-reload" viewBox="0 0 256 256"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16h27.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A96,96,0,1,1,195.88,60L224,86.66V56a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.06-50.07a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.31-11.31ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-dots" viewBox="0 0 256 256"><path d="M128,96a16,16,0,1,0,16,16A16,16,0,0,0,128,96Zm0-24a16,16,0,1,0-16-16A16,16,0,0,0,128,72Zm0,112a16,16,0,1,0,16,16A16,16,0,0,0,128,184Z"/></symbol><symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol><symbol id="i-keyboard" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192ZM60,104a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16H68A8,8,0,0,1,60,104Zm40,0a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16h-8A8,8,0,0,1,100,104Zm40,0a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16h-8A8,8,0,0,1,140,104Zm40,0a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16h-8A8,8,0,0,1,180,104ZM60,144a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16H68A8,8,0,0,1,60,144Zm120,0a8,8,0,0,1,8-8h8a8,8,0,0,1,0,16h-8A8,8,0,0,1,180,144ZM96,168a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,168Z"/></symbol></svg>
+
+<a class="skip" href="#view">Aller au contenu</a>
+
+<div class="desk">
+  <div class="win">
+
+    <!-- Barre d'onglets -->
+    <div class="win__bar">
+      <div class="win__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="tabs" role="tablist" aria-label="Onglets du portfolio" data-tabs></div>
+      <button class="tabs__new" type="button" data-new-tab aria-label="Nouvel onglet" title="Nouvel onglet (Ctrl+T)">
+        <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+      </button>
+    </div>
+
+    <!-- Barre d'adresse -->
+    <div class="toolbar">
+      <div class="toolbar__nav">
+        <button class="tbtn" type="button" data-nav-back aria-label="Précédent" title="Précédent (Alt+←)" disabled>
+          <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="tbtn" type="button" data-nav-fwd aria-label="Suivant" title="Suivant (Alt+→)" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+        </button>
+        <button class="tbtn" type="button" data-reload aria-label="Recharger l'onglet" title="Recharger">
+          <svg class="icon" aria-hidden="true"><use href="#i-reload"/></svg>
+        </button>
+      </div>
+
+      <div class="omnibox" data-omnibox title="Cliquer pour saisir une adresse (Ctrl+L)">
+        <svg class="icon omnibox__lock" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span class="omnibox__url" data-url>nely.dev/a-propos</span>
+        <input class="omnibox__input" type="text" data-omni-input spellcheck="false" autocomplete="off" aria-label="Adresse">
+        <span class="omnibox__hint" aria-hidden="true"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        <div class="suggest" data-suggest></div>
+      </div>
+
+      <div class="toolbar__acts">
+        <button class="tbtn" type="button" data-theme-toggle aria-label="Changer de thème" title="Thème clair / sombre">
+          <svg class="icon tgl__sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon tgl__moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="tbtn" type="button" data-dd-btn aria-label="Menu" title="Menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-dots"/></svg>
+        </button>
+      </div>
+
+      <div class="dd" data-dd role="menu">
+        <button class="dd__item" type="button" role="menuitem" data-cmd>
+          <svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+          Rechercher <kbd>Ctrl K</kbd>
+        </button>
+        <button class="dd__item" type="button" role="menuitem" data-new-tab>
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          Nouvel onglet <kbd>Ctrl T</kbd>
+        </button>
+        <div class="dd__sep" role="separator"></div>
+        <a class="dd__item" role="menuitem" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
+          Télécharger mon CV
+        </a>
+        <a class="dd__item" role="menuitem" href="https://github.com/DiaryNely" target="_blank" rel="noopener">
+          <svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>
+          Profil GitHub
+        </a>
+        <button class="dd__item" type="button" role="menuitem" data-theme-toggle>
+          <svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>
+          Changer de thème
+        </button>
+      </div>
+
+      <div class="loadbar" data-loadbar aria-hidden="true"></div>
+    </div>
+
+    <!-- Barre de favoris -->
+    <div class="bookmarks" aria-label="Favoris">
+      <button class="bm" type="button" data-open="a-propos"><span class="bm__mark">À</span>À propos</button>
+      <button class="bm" type="button" data-open="projets"><span class="bm__mark">P</span>Projets</button>
+      <button class="bm" type="button" data-open="contact"><span class="bm__mark">C</span>Contact</button>
+      <a class="bm" href="https://github.com/DiaryNely" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>GitHub
+      </a>
+      <a class="bm" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+        <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>CV
+      </a>
+    </div>
+
+    <!-- Contenu -->
+    <main class="view" id="view" data-view>
+
+      <!-- À propos -->
+      <section class="panel on" id="panel-a-propos" role="tabpanel" data-title="À propos" data-url="nely.dev/a-propos">
+        <div class="wrap hero" data-scene>
+          <div class="scene__canvas" aria-hidden="true"></div>
+          <div>
+            <p class="avail"><span class="avail__dot" aria-hidden="true"></span>Disponible pour un stage</p>
+            <h1>
+              <span class="hl"><span class="hl__in" style="--d:90ms">Des applications web <em>complètes</em>,</span></span>
+              <span class="hl"><span class="hl__in" style="--d:180ms">du modèle de données à l'écran.</span></span>
+            </h1>
+            <p class="lead">
+              Nely Hasiniaina Diary, étudiant en troisième année d'informatique à
+              Antananarivo. Je cherche un stage en développement logiciel.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+                <svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg>
+                Télécharger mon CV
+              </a>
+              <button class="btn btn--ghost" type="button" data-open="projets">Voir les projets</button>
+            </div>
+          </div>
+          <figure class="hero__fig">
+            <div class="hero__tilt" data-tilt>
+              <img src="assets/diary.png" width="1122" height="1402" alt="Portrait de Nely Hasiniaina Diary" fetchpriority="high" decoding="async">
+            </div>
+          </figure>
+        </div>
+
+        <div class="wrap statement__in statement">
+          <p class="statement__big rv">
+            Je mène chaque projet de bout en bout : le modèle de données, l'API, puis l'interface.
+          </p>
+          <p class="statement__sub rv" style="--d:100ms">
+            Quatre projets full-stack menés à l'IT University d'Antananarivo, en équipe
+            et sous Git flow. Je préfère livrer des fonctionnalités complètes et testées
+            plutôt que des maquettes prometteuses.
+          </p>
+        </div>
+
+        <div class="wrap skills">
+          <h2 class="h-sect rv">Compétences</h2>
+          <div class="grp rv">
+            <p class="grp__label">Back-end</p>
+            <ul class="grp__items">
+              <li>Java</li><li>Spring Boot</li><li>PHP</li><li>Node.js</li><li>API REST</li>
+            </ul>
+          </div>
+          <div class="grp rv">
+            <p class="grp__label">Front-end</p>
+            <ul class="grp__items">
+              <li>Vue.js</li><li>Vue 3</li><li>Pinia</li><li>Ionic</li><li>Thymeleaf</li>
+            </ul>
+          </div>
+          <div class="grp rv">
+            <p class="grp__label">Données &amp; outils</p>
+            <ul class="grp__items">
+              <li>PostgreSQL</li><li>MySQL</li><li>SQL</li><li>Conception UML</li>
+              <li>Git</li><li>GitHub</li><li>Postman</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wrap path">
+          <h2 class="h-sect rv">Parcours</h2>
+          <div class="path__grid">
+            <div class="rv">
+              <h3 class="path__sub">Formation</h3>
+              <ol class="tl">
+                <li>
+                  <p class="tl__when mono">2023 - PRÉSENT</p>
+                  <p class="tl__what">Licence en informatique</p>
+                  <p class="tl__where">IT University, Antananarivo</p>
+                </li>
+                <li>
+                  <p class="tl__when mono">2023</p>
+                  <p class="tl__what">Baccalauréat scientifique, mention Bien</p>
+                  <p class="tl__where">Lycée Sainte Chantal Soanierana</p>
+                </li>
+              </ol>
+            </div>
+            <div class="rv" style="--d:100ms">
+              <h3 class="path__sub">Projets personnels</h3>
+              <ul class="plist">
+                <li>
+                  <div class="plist__top">
+                    <h4 class="plist__name">Fianakaviana</h4>
+                    <p class="plist__stack mono">Vue 3, Vite, Node.js</p>
+                  </div>
+                  <p class="plist__desc">
+                    Arbres généalogiques multi-familles : personnes, relations et
+                    statistiques, visualisés et gérés dans le navigateur.
+                  </p>
+                  <p class="plist__links">
+                    <a href="https://fianakaviana.onrender.com" target="_blank" rel="noopener">
+                      Démo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                    <a href="https://github.com/DiaryNely/fianakaviana" target="_blank" rel="noopener">
+                      Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                  </p>
+                </li>
+                <li>
+                  <div class="plist__top">
+                    <h4 class="plist__name">jeuPoint</h4>
+                    <p class="plist__stack mono">C#, Windows Forms, PostgreSQL</p>
+                  </div>
+                  <p class="plist__desc">
+                    Jeu de plateau à deux joueurs : aligner cinq points pour marquer,
+                    pendant qu'un canon détruit ceux de l'adversaire.
+                  </p>
+                  <p class="plist__links">
+                    <a href="https://github.com/DiaryNely/jeu-de-point" target="_blank" rel="noopener">
+                      Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                  </p>
+                </li>
+                <li>
+                  <div class="plist__top">
+                    <h4 class="plist__name">Échec-Pong</h4>
+                    <p class="plist__stack mono">Java, JavaFX, TCP, WildFly</p>
+                  </div>
+                  <p class="plist__desc">
+                    Pong croisé aux échecs, joué à deux en réseau : la partie se
+                    termine quand le roi d'un joueur tombe.
+                  </p>
+                  <p class="plist__links">
+                    <a href="https://github.com/DiaryNely/jeu" target="_blank" rel="noopener">
+                      Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                    </a>
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projets -->
+      <section class="panel" id="panel-projets" role="tabpanel" data-title="Projets" data-url="nely.dev/projets">
+        <div class="wrap projects">
+          <h2 class="h-sect rv">Projets académiques</h2>
+          <p class="lead rv" style="--d:80ms">
+            Quatre projets menés à l'IT University. Chaque carte s'ouvre dans un
+            nouvel onglet, comme dans un vrai navigateur.
+          </p>
+          <div class="bento">
+            <button class="pcard pcard--grid rv" type="button" data-tilt3d data-open="signalement-routier">
+              <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <h3 class="pcard__title">Signalement routier</h3>
+              <p class="pcard__desc">
+                Les usagers déclarent les incidents depuis leur position, les
+                administrateurs les traitent sur une carte en temps réel.
+              </p>
+              <p class="pcard__meta mono">Java, Spring Boot, PostgreSQL, Ionic, Vue.js</p>
+            </button>
+            <button class="pcard pcard--wash rv" style="--d:90ms" type="button" data-tilt3d data-open="glpi">
+              <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <h3 class="pcard__title">Tickets &amp; inventaire GLPI</h3>
+              <p class="pcard__desc">
+                Le support gère ses tickets en Kanban et alimente l'inventaire du
+                parc par imports CSV et ZIP transactionnels.
+              </p>
+              <p class="pcard__meta mono">Vue 3, Node.js, Express, SQLite</p>
+            </button>
+            <button class="pcard rv" type="button" data-tilt3d data-open="taxi-brousse">
+              <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <h3 class="pcard__title">Coopérative taxi-brousse</h3>
+              <p class="pcard__desc">
+                Réservations, trajets et paiements d'une coopérative de transport,
+                administrés sur un modèle relationnel complet.
+              </p>
+              <p class="pcard__meta mono">Java, Spring Boot, Thymeleaf, PostgreSQL</p>
+            </button>
+            <button class="pcard pcard--ink rv" style="--d:90ms" type="button" data-tilt3d data-open="rh-paie">
+              <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <h3 class="pcard__title">RH &amp; paie sur Dolibarr</h3>
+              <p class="pcard__desc">
+                La paie se calcule jour par jour, jours fériés et majorations
+                compris, directement dans l'ERP Dolibarr.
+              </p>
+              <p class="pcard__meta mono">Vue 3, Pinia, Express, Dolibarr</p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="panel" id="panel-contact" role="tabpanel" data-title="Contact" data-url="nely.dev/contact">
+        <div class="wrap contact">
+          <h2 class="rv">Construisons quelque chose.</h2>
+          <p class="lead rv" style="--d:90ms">
+            Un stage, un projet, une question : écrivez-moi, je réponds rapidement.
+          </p>
+          <div class="rv" style="--d:180ms">
+            <a class="btn btn--primary" href="mailto:hasiniaina.nely@gmail.com">
+              M'écrire <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+          <ul class="chan rv" style="--d:260ms">
+            <li>
+              <a href="mailto:hasiniaina.nely@gmail.com">
+                <svg class="icon" aria-hidden="true"><use href="#i-envelope-simple"/></svg>
+                hasiniaina.nely@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+261386761160">
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                +261 38 67 611 60
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/DiaryNely" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg>
+                github.com/DiaryNely
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>
+                Antananarivo, Madagascar
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Nouvel onglet -->
+      <section class="panel" id="panel-nouvel-onglet" role="tabpanel" data-title="Nouvel onglet" data-url="nely.dev/nouvel-onglet" data-dyn>
+        <div class="wrap ntab">
+          <p class="ntab__clock mono" data-clock>00:00</p>
+          <h2 class="ntab__hi" data-greeting>Bonjour.</h2>
+          <button class="ntab__search" type="button" data-cmd>
+            <svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+            <span>Rechercher une page ou une action</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div class="dial">
+            <button class="dial__tile" type="button" data-open="signalement-routier">
+              <span class="dial__fav">S</span>Signalement routier
+            </button>
+            <button class="dial__tile" type="button" data-open="glpi">
+              <span class="dial__fav">G</span>Tickets GLPI
+            </button>
+            <button class="dial__tile" type="button" data-open="taxi-brousse">
+              <span class="dial__fav">T</span>Taxi-brousse
+            </button>
+            <button class="dial__tile" type="button" data-open="rh-paie">
+              <span class="dial__fav">R</span>RH &amp; paie
+            </button>
+            <a class="dial__tile" href="https://github.com/DiaryNely" target="_blank" rel="noopener">
+              <span class="dial__fav"><svg class="icon" aria-hidden="true"><use href="#i-github-logo"/></svg></span>GitHub
+            </a>
+            <a class="dial__tile" href="assets/cv-nely-hasiniaina-diary.pdf" download>
+              <span class="dial__fav"><svg class="icon" aria-hidden="true"><use href="#i-download-simple"/></svg></span>Mon CV
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Détails projets -->
+      <section class="panel" id="panel-signalement-routier" role="tabpanel" data-title="Signalement routier" data-url="nely.dev/projets/signalement-routier" data-dyn>
+        <div class="wrap proj">
+          <button class="proj__back" type="button" data-open="projets">
+            <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
+          </button>
+          <h2 class="rv">Signalement routier</h2>
+          <p class="proj__desc rv">
+            Plateforme web et mobile de signalement des incidents et de l'état des
+            routes. Les usagers déclarent un incident depuis leur position, les
+            administrateurs le suivent et le traitent depuis un tableau de bord.
+          </p>
+          <ul class="feat rv" style="--d:60ms">
+            <li>Carte interactive des signalements</li>
+            <li>Géolocalisation des incidents à la déclaration</li>
+            <li>Suivi de l'état des routes</li>
+            <li>Tableau de bord administrateur</li>
+            <li>Application mobile Ionic et interface web Vue.js</li>
+            <li>Notifications via Firebase</li>
+          </ul>
+          <div class="proj__meta rv" style="--d:120ms">
+            <p class="proj__stack mono">Java, Spring Boot, PostgreSQL, Firebase, Ionic, Vue.js</p>
+            <p class="plist__links">
+              <a href="https://github.com/DiaryNely/gestion-signalement-routier" target="_blank" rel="noopener">
+                Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </p>
+          </div>
+          <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Signalement routier">
+            <div class="carousel__track">
+              <img src="assets/captures/s1.png" width="1200" height="750" alt="Carte des incidents" loading="lazy" decoding="async">
+              <img src="assets/captures/s2.png" width="1200" height="750" alt="Tableau de bord administrateur" loading="lazy" decoding="async">
+              <img src="assets/captures/s3.png" width="1200" height="750" alt="Application mobile, déclaration d'un incident" loading="lazy" decoding="async">
+              <img src="assets/captures/s4.png" width="1200" height="750" alt="Application mobile, suivi des signalements" loading="lazy" decoding="async">
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="carousel__foot">
+              <div class="carousel__dots"></div>
+              <p class="carousel__count mono" data-count>1 / 4</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-taxi-brousse" role="tabpanel" data-title="Taxi-brousse" data-url="nely.dev/projets/taxi-brousse" data-dyn>
+        <div class="wrap proj">
+          <button class="proj__back" type="button" data-open="projets">
+            <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
+          </button>
+          <h2 class="rv">Coopérative taxi-brousse</h2>
+          <p class="proj__desc rv">
+            Application de gestion d'une coopérative de transport : les agents
+            enregistrent les réservations, affectent les passagers aux trajets et
+            suivent les paiements, sur un modèle relationnel complet.
+          </p>
+          <ul class="feat rv" style="--d:60ms">
+            <li>Gestion des réservations</li>
+            <li>Planification des trajets</li>
+            <li>Suivi des paiements</li>
+            <li>Modèle relationnel PostgreSQL</li>
+            <li>Écrans d'administration en Thymeleaf</li>
+          </ul>
+          <div class="proj__meta rv" style="--d:120ms">
+            <p class="proj__stack mono">Java, Spring Boot, Thymeleaf, PostgreSQL</p>
+            <p class="plist__links">
+              <a href="https://github.com/DiaryNely/gestion-reservation-trajet" target="_blank" rel="noopener">
+                Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </p>
+          </div>
+          <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Coopérative taxi-brousse">
+            <div class="carousel__track">
+              <img src="assets/captures/t.png" width="1200" height="750" alt="Liste des réservations" loading="lazy" decoding="async">
+              <img src="assets/captures/t1.png" width="1200" height="750" alt="Planification des trajets" loading="lazy" decoding="async">
+              <img src="assets/captures/t2.png" width="1200" height="750" alt="Suivi des paiements" loading="lazy" decoding="async">
+              <img src="assets/captures/t3.png" width="1200" height="750" alt="Détail d'une réservation" loading="lazy" decoding="async">
+              <img src="assets/captures/t4.png" width="1200" height="750" alt="Écran d'administration" loading="lazy" decoding="async">
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="carousel__foot">
+              <div class="carousel__dots"></div>
+              <p class="carousel__count mono" data-count>1 / 5</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-glpi" role="tabpanel" data-title="Tickets GLPI" data-url="nely.dev/projets/glpi" data-dyn>
+        <div class="wrap proj">
+          <button class="proj__back" type="button" data-open="projets">
+            <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
+          </button>
+          <h2 class="rv">Tickets &amp; inventaire GLPI</h2>
+          <p class="proj__desc rv">
+            Application full-stack construite sur l'API REST de GLPI : les tickets
+            du support se gèrent en Kanban, l'inventaire du parc IT se consulte et
+            s'alimente par import transactionnel de fichiers CSV et ZIP.
+          </p>
+          <ul class="feat rv" style="--d:60ms">
+            <li>Tickets en Kanban</li>
+            <li>Inventaire du parc IT</li>
+            <li>Import transactionnel CSV et ZIP</li>
+            <li>Intégration API REST GLPI, v1 et OAuth2</li>
+          </ul>
+          <div class="proj__meta rv" style="--d:120ms">
+            <p class="proj__stack mono">Vue 3, Node.js, Express, SQLite, API GLPI</p>
+            <p class="plist__links">
+              <a href="https://github.com/DiaryNely/glpi-ticket" target="_blank" rel="noopener">
+                Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </p>
+          </div>
+          <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Tickets et inventaire GLPI">
+            <div class="carousel__track">
+              <img src="assets/captures/ticket1.png" width="1200" height="750" alt="Kanban des tickets" loading="lazy" decoding="async">
+              <img src="assets/captures/ticket2.png" width="1200" height="750" alt="Inventaire du parc" loading="lazy" decoding="async">
+              <img src="assets/captures/ticket3.png" width="1200" height="750" alt="Import CSV et ZIP" loading="lazy" decoding="async">
+              <img src="assets/captures/ticket4.png" width="1200" height="750" alt="Détail d'un ticket" loading="lazy" decoding="async">
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="carousel__foot">
+              <div class="carousel__dots"></div>
+              <p class="carousel__count mono" data-count>1 / 4</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-rh-paie" role="tabpanel" data-title="RH &amp; paie" data-url="nely.dev/projets/rh-paie" data-dyn>
+        <div class="wrap proj">
+          <button class="proj__back" type="button" data-open="projets">
+            <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
+          </button>
+          <h2 class="rv">RH &amp; paie sur Dolibarr</h2>
+          <p class="proj__desc rv">
+            Application RH et paie intégrée à l'ERP Dolibarr : les salaires se
+            calculent jour par jour en tenant compte des jours fériés et des
+            majorations, et les données s'importent par lots CSV et ZIP de façon
+            transactionnelle.
+          </p>
+          <ul class="feat rv" style="--d:60ms">
+            <li>Calcul des salaires jour par jour</li>
+            <li>Prise en compte des jours fériés et majorations</li>
+            <li>Import transactionnel CSV et ZIP</li>
+            <li>Intégration à l'ERP Dolibarr</li>
+            <li>État applicatif centralisé avec Pinia</li>
+          </ul>
+          <div class="proj__meta rv" style="--d:120ms">
+            <p class="proj__stack mono">Vue 3, Pinia, Express, SQLite, Dolibarr</p>
+            <p class="plist__links">
+              <a href="https://github.com/DiaryNely/hr-dolibarr-payments" target="_blank" rel="noopener">
+                Code <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </p>
+          </div>
+          <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet RH et paie Dolibarr">
+            <div class="carousel__track">
+              <img src="assets/captures/glpi1.png" width="1200" height="750" alt="Calcul de paie" loading="lazy" decoding="async">
+              <img src="assets/captures/glpi2.png" width="1200" height="750" alt="Fiches salariés" loading="lazy" decoding="async">
+              <img src="assets/captures/glpi3.png" width="1200" height="750" alt="Import Dolibarr" loading="lazy" decoding="async">
+              <img src="assets/captures/glpi4.png" width="1200" height="750" alt="Suivi des paiements de salaires" loading="lazy" decoding="async">
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="carousel__foot">
+              <div class="carousel__dots"></div>
+              <p class="carousel__count mono" data-count>1 / 4</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site introuvable -->
+      <section class="panel" id="panel-introuvable" role="tabpanel" data-title="Introuvable" data-url="nely.dev/404" data-dyn>
+        <div class="wrap err">
+          <div class="err__glyph"><svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg></div>
+          <h2>Cette page est introuvable</h2>
+          <p>Aucune page de ce portfolio ne correspond à l'adresse</p>
+          <p class="err__url" data-err-url>nely.dev/</p>
+          <div class="err__cta">
+            <button class="btn btn--primary" type="button" data-open="a-propos">Retour à l'accueil</button>
+            <button class="btn btn--ghost" type="button" data-cmd>Ouvrir la recherche</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="wrap foot__in">
+          <p class="mono">© <span id="yr">2026</span> Nely Hasiniaina Diary</p>
+          <p class="mono">Antananarivo, Madagascar</p>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<!-- Palette de commandes -->
+<div class="pal" data-pal role="dialog" aria-modal="true" aria-label="Palette de commandes">
+  <div class="pal__box">
+    <div class="pal__head">
+      <svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"/></svg>
+      <input class="pal__input" type="text" data-pal-input placeholder="Rechercher une page ou une action..." spellcheck="false" autocomplete="off" aria-label="Rechercher">
+      <kbd class="pal__esc">Échap</kbd>
+    </div>
+    <div class="pal__list" data-pal-list></div>
+    <div class="pal__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> naviguer</span>
+      <span><kbd>↵</kbd> ouvrir</span>
+      <span><kbd>Échap</kbd> fermer</span>
+    </div>
+  </div>
+</div>
+
+<!-- Menu contextuel des onglets -->
+<div class="ctx" data-ctx role="menu">
+  <button class="ctx__item" type="button" role="menuitem" data-ctx-act="reload">
+    <svg class="icon" aria-hidden="true"><use href="#i-reload"/></svg>Recharger l'onglet
+  </button>
+  <div class="ctx__sep" role="separator"></div>
+  <button class="ctx__item" type="button" role="menuitem" data-ctx-act="close" data-ctx-need-dyn>
+    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Fermer l'onglet
+  </button>
+  <button class="ctx__item" type="button" role="menuitem" data-ctx-act="others">
+    <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Fermer les autres onglets
+  </button>
+</div>
+
+<!-- Raccourcis clavier -->
+<div class="keys" data-keys role="dialog" aria-modal="true" aria-label="Raccourcis clavier">
+  <div class="keys__box">
+    <div class="keys__head">
+      <h2>Raccourcis clavier</h2>
+      <button class="tbtn" type="button" data-keys-close aria-label="Fermer">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="keys__grid">
+      <div class="keys__row"><span>Rechercher</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>K</kbd></span></div>
+      <div class="keys__row"><span>Barre d'adresse</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>L</kbd></span></div>
+      <div class="keys__row"><span>Nouvel onglet</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>T</kbd></span></div>
+      <div class="keys__row"><span>Fermer l'onglet</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>W</kbd></span></div>
+      <div class="keys__row"><span>Onglet 1 à 9</span><span class="keys__combo"><kbd>Ctrl</kbd><kbd>1</kbd></span></div>
+      <div class="keys__row"><span>Précédent / suivant</span><span class="keys__combo"><kbd>Alt</kbd><kbd>←</kbd></span></div>
+      <div class="keys__row"><span>Onglet précédent / suivant</span><span class="keys__combo"><kbd>←</kbd><kbd>→</kbd></span></div>
+      <div class="keys__row"><span>Cette aide</span><span class="keys__combo"><kbd>?</kbd></span></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js" defer></script>
+<script type="module" src="assets/scene3d.js"></script>
+</body>
+</html>
