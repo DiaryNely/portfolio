@@ -13,6 +13,14 @@
 <meta property="og:title" content="Nely Hasiniaina Diary - Portfolio">
 <meta property="og:description" content="Portfolio interactif façon navigateur. Étudiant en informatique à Antananarivo, disponible pour un stage.">
 <meta property="og:image" content="assets/diary.png">
+<meta property="og:url" content="https://hasiniaina.is-a.dev/">
+<meta name="keywords" content="portfolio, développeur, informatique, Antananarivo, stage, projets">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://hasiniaina.is-a.dev/">
+<meta name="language" content="fr-FR">
+<meta name="revisit-after" content="7 days">
+<link rel="alternate" hreflang="fr" href="https://hasiniaina.is-a.dev/">
+<meta name="fragment" content="!">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
 
@@ -20,6 +28,28 @@
 <link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nely Hasiniaina Diary",
+  "url": "https://hasiniaina.is-a.dev/",
+  "image": "https://hasiniaina.is-a.dev/assets/diary.png",
+  "jobTitle": "Étudiant en Informatique",
+  "description": "Portfolio de Nely Hasiniaina Diary, étudiant en informatique à Antananarivo, disponible pour un stage.",
+  "location": {
+    "@type": "Place",
+    "name": "Antananarivo, Madagascar"
+  },
+  "sameAs": [
+    "https://github.com/DiaryNely"
+  ],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Portfolio Personnel"
+  }
+}
+</script>
 <noscript><style>.panel{display:block!important}.win__bar,.toolbar,.bookmarks,.pal,.ctx,.keys{display:none!important}.proj__back{display:none!important}</style></noscript>
 <script>
 (function () {
@@ -29,6 +59,32 @@
     var t = localStorage.getItem("theme");
     if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
   } catch (e) {}
+})();
+</script>
+<script>
+// Gestion dynamique des URLs canoniques pour SPA avec routes en hash
+// Aide Google à indexer correctement chaque route
+(function() {
+  function updateCanonical() {
+    var hash = window.location.hash || '#/a-propos';
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    // Construit l'URL canonique avec la route actuelle
+    var path = hash.replace(/^#/, '');
+    if (path === '/a-propos' || path === '/projets' || path === '/contact') {
+      canonical.href = 'https://hasiniaina.is-a.dev/#' + path;
+    } else {
+      canonical.href = 'https://hasiniaina.is-a.dev/';
+    }
+  }
+  // Met à jour au chargement
+  updateCanonical();
+  // Met à jour quand le hash change
+  window.addEventListener('hashchange', updateCanonical);
 })();
 </script>
 </head>

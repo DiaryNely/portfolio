@@ -1,6 +1,22 @@
 (function () {
   "use strict";
 
+  // Support pour le crawling des routes en hash par Google
+  // Aide les crawlers à découvrir les routes de l'application SPA
+  if (typeof window !== 'undefined') {
+    try {
+      // Génère une map des routes disponibles pour les crawlers
+      var canonicalRoutes = [
+        { path: '/', title: 'Accueil' },
+        { path: '#/a-propos', title: 'À propos' },
+        { path: '#/projets', title: 'Projets' },
+        { path: '#/contact', title: 'Contact' }
+      ];
+      // Expose les routes pour faciliter l'indexation
+      window._canonicalRoutes = canonicalRoutes;
+    } catch (e) {}
+  }
+
   var docEl = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var behavior = reduce ? "auto" : "smooth";

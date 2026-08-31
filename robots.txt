@@ -1,0 +1,17 @@
+# Autoriser les moteurs de recherche
+User-agent: *
+Allow: /
+Disallow: /v1/
+
+# Indiquer le sitemap
+Sitemap: https://hasiniaina.is-a.dev/sitemap.xml
+
+# Règles spécifiques pour Google
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Règles spécifiques pour Bing
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1
