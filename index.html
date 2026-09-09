@@ -20,7 +20,6 @@
 <meta name="language" content="fr-FR">
 <meta name="revisit-after" content="7 days">
 <link rel="alternate" hreflang="fr" href="https://hasiniaina.is-a.dev/">
-<meta name="fragment" content="!">
 <meta name="google-site-verification" content="-CNH8sEmeG4TzYB0MRXWAt6tiaBhWPRHnsJbVvsPbn4" />
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
@@ -72,29 +71,21 @@ gtag('config', 'G-XXXXXXXXXX'); // À remplacer par votre GA ID
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
-// Gestion dynamique des URLs canoniques pour SPA avec routes en hash
-// Aide Google à indexer correctement chaque route
+// Gestion dynamique des URLs canoniques pour SPA
 (function() {
   function updateCanonical() {
-    var hash = window.location.hash || '#/a-propos';
+    var path = window.location.pathname || '/';
     var canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
       canonical.rel = 'canonical';
       document.head.appendChild(canonical);
     }
-    // Construit l'URL canonique avec la route actuelle
-    var path = hash.replace(/^#/, '');
-    if (path === '/a-propos' || path === '/projets' || path === '/contact') {
-      canonical.href = 'https://hasiniaina.is-a.dev/#' + path;
-    } else {
-      canonical.href = 'https://hasiniaina.is-a.dev/';
-    }
+    canonical.href = 'https://hasiniaina.is-a.dev' + path;
   }
-  // Met à jour au chargement
   updateCanonical();
-  // Met à jour quand le hash change
-  window.addEventListener('hashchange', updateCanonical);
+  window.addEventListener("popstate", updateCanonical);
+  window.addEventListener("pushstate", updateCanonical);
 })();
 </script>
 <!-- Google Tag Manager (Head) -->
@@ -746,6 +737,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
+<script>
+// Restaure le chemin après redirection depuis 404.html (SPA routing)
+(function() {
+  try {
+    var redirectPath = sessionStorage.getItem('redirectPath');
+    if (redirectPath) {
+      sessionStorage.removeItem('redirectPath');
+      history.replaceState({ path: '/' + redirectPath }, '', '/' + redirectPath);
+    }
+  } catch(e) {}
+})();
+</script>
 <script src="assets/app.js" defer></script>
 <script type="module" src="assets/scene3d.js"></script>
 </body>

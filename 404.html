@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script>
+  // SPA routing pour hébergement statique (GitHub Pages, Netlify, etc.)
+  // Quand un utilisateur accède directement à /a-propos, le serveur renvoie 404.html
+  // On redirige vers la page principale puis on restaure le chemin avec replaceState
+  var path = window.location.pathname;
+  var cleanPath = path.replace(/^\//, '');
+  if (cleanPath && cleanPath !== 'index.html') {
+    // Stocke le chemin et redirige vers la page d'accueil
+    try { sessionStorage.setItem('redirectPath', cleanPath); } catch(e) {}
+    window.location.replace('/');
+  }
+</script>
+<noscript>
+  <meta http-equiv="refresh" content="0;url=/">
+</noscript>
+</head>
+<body>
+<p>Redirection en cours...</p>
+</body>
+</html>

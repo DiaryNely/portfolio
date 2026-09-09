@@ -1,19 +1,15 @@
 (function () {
   "use strict";
 
-  // Support pour le crawling des routes en hash par Google
-  // Aide les crawlers à découvrir les routes de l'application SPA
+  // Expose les routes pour les crawlers
   if (typeof window !== 'undefined') {
     try {
-      // Génère une map des routes disponibles pour les crawlers
-      var canonicalRoutes = [
+      window._canonicalRoutes = [
         { path: '/', title: 'Accueil' },
-        { path: '#/a-propos', title: 'À propos' },
-        { path: '#/projets', title: 'Projets' },
-        { path: '#/contact', title: 'Contact' }
+        { path: '/a-propos', title: 'À propos' },
+        { path: '/projets', title: 'Projets' },
+        { path: '/contact', title: 'Contact' }
       ];
-      // Expose les routes pour faciliter l'indexation
-      window._canonicalRoutes = canonicalRoutes;
     } catch (e) {}
   }
 
@@ -70,7 +66,6 @@
   var scrollPos = {};
   var hist = [];
   var histAt = -1;
-  var ignoreHash = false;
   var loadTimer = null;
 
   /* ============================================================
@@ -306,11 +301,14 @@
       hist = hist.slice(0, histAt + 1);
       hist.push(id);
       histAt = hist.length - 1;
+
+      var newPath = "/" + id;
+      if (location.pathname !== newPath) {
+        history.pushState({ path: newPath }, "", newPath);
+      }
     }
     updateNav();
     persist();
-
-    if (location.hash !== "#/" + id) { ignoreHash = true; location.hash = "/" + id; }
   }
 
   function updateNav() {
@@ -357,9 +355,9 @@
   var newBtn = $("[data-new-tab]");
   if (newBtn) newBtn.addEventListener("click", function () { activate("nouvel-onglet"); });
 
-  window.addEventListener("hashchange", function () {
-    if (ignoreHash) { ignoreHash = false; return; }
-    activate(decodeURIComponent(location.hash.replace(/^#\//, "")));
+  window.addEventListener("popstate", function (e) {
+    var id = decodeURIComponent(location.pathname.replace(/^\//, ""));
+    activate(id, { silent: true });
   });
 
   /* ============================================================
@@ -811,7 +809,7 @@
      Démarrage
      ============================================================ */
   var saved = restore();
-  var hashId = decodeURIComponent(location.hash.replace(/^#\//, ""));
+  var pathId = decodeURIComponent(location.pathname.replace(/^\//, ""));
 
   if (saved && saved.tabs && saved.tabs.length) {
     saved.tabs.forEach(function (id) { if (panels[id]) openTab(id, false); });
@@ -822,6 +820,6 @@
   open.slice().forEach(function (id) { tabsBox.appendChild(makeTab(id, false)); });
   domOrder();
 
-  var startId = panels[hashId] ? hashId : (saved && panels[saved.active] ? saved.active : "a-propos");
+  var startId = panels[pathId] ? pathId : (saved && panels[saved.active] ? saved.active : "a-propos");
   activate(startId, { silent: false });
 })();
