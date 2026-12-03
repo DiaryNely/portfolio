@@ -42,6 +42,12 @@ Les images du badge sont dans `assets/lanyard/`. Le composant a été adapté (p
 Développement d'un module de gestion des bons de sortie, du passage au transit et de la
 réception des marchandises. Stack : Python, Django, HTML, CSS, JavaScript.
 
+## Projet en entreprise
+
+**Gestion des bons de sortie** · S2M : module intégré à l'application interne S2M-WEB, qui assure la
+traçabilité du matériel de la demande à la réception ou au retour (validation, étiquettes QR,
+transit, anomalies traitées en temps réel). Stack : Python, Django, MySQL, Django Channels, Bootstrap.
+
 ## Projets académiques
 
 Menés à l'IT University, présentés en détail sur la page « Projets » du portfolio.

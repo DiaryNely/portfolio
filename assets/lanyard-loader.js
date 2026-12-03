@@ -1,5 +1,5 @@
 /* Charge la carte 3D (React + Three.js, assets/lanyard.bundle.js) seulement quand
-   la photo du hero est visible. En cas d'échec, la photo statique reste en place. */
+   l'emplacement du badge est visible. En cas d'échec, cet emplacement est masqué. */
 (function () {
   var root = document.documentElement;
   var holder = document.querySelector("[data-lanyard]");

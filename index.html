@@ -24,7 +24,7 @@
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
 
-<link rel="preload" href="assets/diary.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/lanyard/card-front.jpg" as="image" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
@@ -273,11 +273,7 @@
             </div>
           </div>
           <figure class="hero__fig">
-            <picture>
-              <source srcset="assets/diary.webp" type="image/webp">
-              <img class="hero__photo" src="assets/diary.png" width="1122" height="1402" alt="Portrait de Nely Hasiniaina Diary" fetchpriority="high" decoding="async">
-            </picture>
-            <div class="hero__lanyard" data-lanyard></div>
+            <div class="hero__lanyard" data-lanyard role="img" aria-label="Badge de Nely Hasiniaina Diary avec son portrait"></div>
           </figure>
         </div>
 
@@ -346,7 +342,7 @@
                     Développement d'un module de gestion des bons de sortie, du passage
                     au transit et de la réception des marchandises.
                   </p>
-                  <p class="tl__stack mono">Python, Django, HTML, CSS, JavaScript</p>
+                  <p class="tl__stack mono">Python, Django, MySQL, HTML, CSS, JavaScript, Bootstrap</p>
                 </li>
               </ol>
               <h3 class="path__sub">Formation</h3>
@@ -423,7 +419,23 @@
       <!-- Projets -->
       <section class="panel" id="panel-projets" role="tabpanel" data-title="Projets" data-url="hasiniaina.is-a.dev/projets">
         <div class="wrap projects">
-          <h2 class="h-sect rv">Projets académiques</h2>
+          <h2 class="h-sect rv">Expérience professionnelle</h2>
+          <p class="lead rv" style="--d:80ms">
+            Réalisé pendant mon stage de trois mois chez S2M, d'août à novembre 2026.
+          </p>
+          <div class="pro">
+            <a class="pcard pcard--wash rv" href="/bons-de-sortie" data-tilt3d data-open="bons-de-sortie">
+              <svg class="icon pcard__go" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <h3 class="pcard__title">Gestion des bons de sortie · S2M</h3>
+              <p class="pcard__desc">
+                La traçabilité du matériel, de la demande jusqu'à la réception ou au
+                retour : validation, étiquettes QR, transit et suivi des anomalies.
+              </p>
+              <p class="pcard__meta mono">Python, Django, MySQL, Django Channels, WebSockets, Bootstrap</p>
+            </a>
+          </div>
+
+          <h2 class="h-sect rv projects__next">Projets académiques</h2>
           <p class="lead rv" style="--d:80ms">
             Quatre projets menés à l'IT University. Chaque carte s'ouvre dans un
             nouvel onglet, comme dans un vrai navigateur.
@@ -521,6 +533,9 @@
             <kbd>Ctrl K</kbd>
           </button>
           <div class="dial">
+            <a class="dial__tile" href="/bons-de-sortie" data-open="bons-de-sortie">
+              <span class="dial__fav">B</span>Bons de sortie
+            </a>
             <a class="dial__tile" href="/signalement-routier" data-open="signalement-routier">
               <span class="dial__fav">S</span>Signalement routier
             </a>
@@ -544,6 +559,65 @@
       </section>
 
       <!-- Détails projets -->
+      <section class="panel" id="panel-bons-de-sortie" role="tabpanel" data-title="Bons de sortie" data-url="hasiniaina.is-a.dev/projets/bons-de-sortie" data-dyn>
+        <div class="wrap proj">
+          <a class="proj__back" href="/projets" data-open="projets">
+            <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
+          </a>
+          <h2 class="rv">Gestion des bons de sortie</h2>
+          <p class="proj__desc rv">
+            Un module complet intégré à S2M-WEB, l'application interne de S2M, développé
+            pendant mon stage. Il assure la traçabilité du matériel depuis la demande
+            jusqu'à sa réception ou son retour, entre magasins comme vers des
+            bénéficiaires externes.
+          </p>
+          <p class="proj__desc proj__desc--next rv">
+            J'ai travaillé sur toute la chaîne, des
+            règles métier et des cycles de statuts à l'ergonomie des écrans, avec une
+            attention particulière à la cohérence des données en cas d'actions
+            simultanées, à la sécurité des accès et des fichiers, et à la clarté des
+            messages destinés aux utilisateurs.
+          </p>
+          <ul class="feat rv" style="--d:60ms">
+            <li>Création du bon : articles, immobilisations, parc informatique, matériel à rendre, acheminement</li>
+            <li>Validation par la direction et contrôle sécurité</li>
+            <li>Étiquettes QR par colis et impression papier du bon</li>
+            <li>Enlèvement groupé, départs partiels et zones de transit</li>
+            <li>Réception avec contrôle des quantités et suivi des retours</li>
+            <li>Anomalies : messagerie en temps réel, pièces jointes, propositions et votes</li>
+            <li>Notifications instantanées et par e-mail, relances planifiées</li>
+            <li>Rapports périodiques, exports Excel et historique du parcours de chaque bon</li>
+            <li>Droits d'accès par menu, par rôle et selon le magasin de l'agent</li>
+            <li>Interface adaptée aux postes de contrôle avec lecteurs de codes</li>
+          </ul>
+          <div class="proj__meta rv" style="--d:120ms">
+            <p class="proj__stack mono">Python, Django, MySQL, SQL, Django Channels, WebSockets, HTML, CSS, JavaScript, Bootstrap</p>
+            <p class="proj__note">Application interne : le code n'est pas public.</p>
+          </div>
+          <!-- Captures : remplacer les fichiers assets/captures/bons-1.png à bons-6.png (idéalement 1200 x 750). -->
+          <div class="carousel rv" style="--d:160ms" data-carousel role="region" aria-label="Captures du projet Gestion des bons de sortie">
+            <div class="carousel__track">
+              <img src="assets/captures/bons-1.png" width="1200" height="750" alt="Liste des bons de sortie" loading="lazy" decoding="async">
+              <img src="assets/captures/bons-2.png" width="1200" height="750" alt="Création d'un bon de sortie" loading="lazy" decoding="async">
+              <img src="assets/captures/bons-3.png" width="1200" height="750" alt="Validation par la direction et contrôle sécurité" loading="lazy" decoding="async">
+              <img src="assets/captures/bons-4.png" width="1200" height="750" alt="Étiquettes QR et impression du bon" loading="lazy" decoding="async">
+              <img src="assets/captures/bons-5.png" width="1200" height="750" alt="Enlèvement, transit et réception" loading="lazy" decoding="async">
+              <img src="assets/captures/bons-6.png" width="1200" height="750" alt="Traitement d'une anomalie" loading="lazy" decoding="async">
+            </div>
+            <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Capture précédente" data-dir="-1">
+              <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <button class="carousel__btn carousel__btn--next" type="button" aria-label="Capture suivante" data-dir="1">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </button>
+            <div class="carousel__foot">
+              <div class="carousel__dots"></div>
+              <p class="carousel__count mono" data-count>1 / 6</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="panel" id="panel-signalement-routier" role="tabpanel" data-title="Signalement routier" data-url="hasiniaina.is-a.dev/projets/signalement-routier" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
