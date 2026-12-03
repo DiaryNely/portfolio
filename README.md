@@ -1,9 +1,9 @@
 # Nely Hasiniaina Diary
 
-**Développeur web full-stack en formation. Je cherche un stage en développement logiciel.**
+**Développeur full-stack junior. Je cherche un emploi en développement logiciel.**
 
-Étudiant en troisième année de licence en informatique à l'IT University d'Antananarivo,
-je mène mes projets de bout en bout : conception UML, modèle de données, API REST,
+En fin de licence en informatique à l'IT University d'Antananarivo (diplôme en cours
+d'obtention), avec un premier stage de 3 mois chez S2M, je mène mes projets de bout en bout : conception UML, modèle de données, API REST,
 écrans utilisateur. Ce dépôt contient mon portfolio ; tout ce qui suit se retrouve
 en détail sur le site.
 
@@ -18,8 +18,14 @@ reproduisent l'expérience d'un vrai navigateur. Scène 3D d'accueil en WebGL (T
 thème clair/sombre, réordonnancement des onglets au glisser, restauration de session.
 
 Aucune étape de build : ouvrir `index.html` suffit (un simple serveur statique évite les
-restrictions de module sur `file://`, par exemple `py -3 -m http.server`). L'ancienne
+restrictions de module sur `file://`, par exemple `py -3 serve.py`). L'ancienne
 version linéaire du portfolio reste consultable dans [`v1/`](v1/index.html).
+
+La photo d'accueil est un badge 3D suspendu ([Lanyard de React Bits](https://reactbits.dev/components/lanyard)),
+compilé d'avance dans `assets/lanyard.bundle.js`. Il n'y a donc rien à compiler pour lancer le site.
+Après une modification dans `src/lanyard/` : `npm install`, puis `npm run build:lanyard`.
+Les images du badge sont dans `assets/lanyard/`. Le composant a été adapté (props `home` et
+`scope`) pour que le badge puisse être déplacé sur toute la page.
 
 ## Ce qu'il faut retenir
 
@@ -28,6 +34,13 @@ version linéaire du portfolio reste consultable dans [`v1/`](v1/index.html).
   JavaScript (Vue 3, Node.js, Express).
 - **Une application déployée en production** : [fianakaviana.onrender.com](https://fianakaviana.onrender.com).
 - **Habitué au travail en équipe** : Git flow, revues sur GitHub, projets universitaires en binôme et en groupe.
+
+## Expérience professionnelle
+
+**Développeur web, stage de 3 mois** · S2M, Ankorondrano · août - novembre 2026
+
+Développement d'un module de gestion des bons de sortie, du passage au transit et de la
+réception des marchandises. Stack : Python, Django, HTML, CSS, JavaScript.
 
 ## Projets académiques
 
@@ -50,8 +63,8 @@ Menés à l'IT University, présentés en détail sur la page « Projets » du p
 
 ## Compétences
 
-- **Back-end** : Java, Spring Boot, PHP, Node.js, API REST
-- **Front-end** : Vue.js, Vue 3, Pinia, Ionic, Thymeleaf
+- **Back-end** : Java, Spring Boot, Python, Django, PHP, Node.js, API REST
+- **Front-end** : JavaScript, HTML, CSS, Vue.js, Vue 3, Pinia, Ionic, Thymeleaf
 - **Données et outils** : PostgreSQL, MySQL, SQL, conception UML, Git, GitHub, Postman
 - **Langues** : malagasy (maternelle), français (avancé), anglais (intermédiaire)
 

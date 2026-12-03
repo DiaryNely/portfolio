@@ -8,7 +8,11 @@
         { path: '/', title: 'Accueil' },
         { path: '/a-propos', title: 'À propos' },
         { path: '/projets', title: 'Projets' },
-        { path: '/contact', title: 'Contact' }
+        { path: '/contact', title: 'Contact' },
+        { path: '/signalement-routier', title: 'Signalement routier' },
+        { path: '/glpi', title: 'Tickets GLPI' },
+        { path: '/taxi-brousse', title: 'Taxi-brousse' },
+        { path: '/rh-paie', title: 'RH & paie' }
       ];
     } catch (e) {}
   }
@@ -41,7 +45,7 @@
     panels[id] = {
       id: id, el: p,
       title: (p.getAttribute("data-title") || id).replace(/&amp;/g, "&"),
-      url: p.getAttribute("data-url") || "nely.dev/" + id,
+      url: p.getAttribute("data-url") || "hasiniaina.is-a.dev/" + id,
       dyn: p.hasAttribute("data-dyn")
     };
   });
@@ -302,13 +306,17 @@
       hist.push(id);
       histAt = hist.length - 1;
 
-      var newPath = "/" + id;
-      if (location.pathname !== newPath) {
-        history.pushState({ path: newPath }, "", newPath);
-      }
+      syncPath(id, opts.replace);
     }
     updateNav();
     persist();
+  }
+
+  /* L'adresse réelle suit toujours l'onglet affiché, pour qu'un rechargement y revienne. */
+  function syncPath(id, replace) {
+    var path = "/" + id;
+    if (location.pathname === path || location.protocol === "file:") return;
+    history[replace ? "replaceState" : "pushState"]({ path: path }, "", path);
   }
 
   function updateNav() {
@@ -322,7 +330,7 @@
   function go(dir) {
     var i = histAt + dir;
     while (i >= 0 && i < hist.length) {
-      if (open.indexOf(hist[i]) !== -1) { histAt = i; commit(hist[i], { silent: true }); updateNav(); return; }
+      if (open.indexOf(hist[i]) !== -1) { histAt = i; commit(hist[i], { silent: true }); syncPath(hist[i], true); updateNav(); persist(); return; }
       i += dir;
     }
   }
@@ -347,7 +355,15 @@
   /* Ouvertures déléguées (cartes, tuiles, boutons) */
   document.addEventListener("click", function (e) {
     var o = e.target.closest("[data-open]");
-    if (o) { activate(o.getAttribute("data-open")); return; }
+    if (o) {
+      // Les éléments data-open peuvent être de vrais <a href> (crawlabilité) :
+      // on laisse Ctrl/Cmd/Maj/clic-molette ouvrir un nouvel onglet normalement,
+      // sinon on intercepte pour garder la transition SPA sans rechargement.
+      if (o.tagName === "A" && (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+      e.preventDefault();
+      activate(o.getAttribute("data-open"));
+      return;
+    }
     var c = e.target.closest("[data-cmd]");
     if (c) { e.preventDefault(); openPalette(); }
   });
@@ -394,7 +410,7 @@
 
   function openOmni() {
     omnibox.classList.add("editing");
-    omniInput.value = panels[active] ? panels[active].url : "nely.dev/";
+    omniInput.value = panels[active] ? panels[active].url : "hasiniaina.is-a.dev/";
     omniInput.focus();
     omniInput.select();
     renderSuggest("");
@@ -446,7 +462,7 @@
       var best = navTargets().map(function (t) { return { t: t, s: score(qs, t) }; })
         .sort(function (a, b) { return b.s - a.s; })[0];
       if (best && best.s >= 50) activate(best.t.id);
-      else showError(val || "nely.dev/");
+      else showError(val || "hasiniaina.is-a.dev/");
     }
     closeOmni(); omniInput.blur();
   }
@@ -821,5 +837,5 @@
   domOrder();
 
   var startId = panels[pathId] ? pathId : (saved && panels[saved.active] ? saved.active : "a-propos");
-  activate(startId, { silent: false });
+  activate(startId, { replace: true });
 })();

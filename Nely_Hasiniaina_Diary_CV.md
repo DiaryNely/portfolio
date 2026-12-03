@@ -1,5 +1,5 @@
 # NELY HASINIAINA DIARY
-### Étudiant en Informatique
+### Développeur full-stack junior
 
 ---
 
@@ -11,13 +11,13 @@
 
 ## Profil
 
-Étudiant en troisième année de licence en informatique à l'IT University d'Antananarivo, je recherche un stage en développement logiciel afin de mettre en pratique mes acquis sur des projets réels. Curieux, rigoureux et habitué au travail en équipe sur des projets menés de bout en bout, du back-end aux écrans utilisateur.
+Développeur full-stack junior, en fin de licence en informatique à l'IT University d'Antananarivo (diplôme en cours d'obtention). Fort d'un premier stage de 3 mois chez S2M, je recherche un emploi en développement logiciel. J'ai conçu et livré plusieurs applications de bout en bout, de la base de données et l'API REST jusqu'aux interfaces. Curieux, rigoureux et à l'aise en équipe.
 
 ## Formation
 
-**2023 — présent**
+**2023 — 2026**
 **IT University Antananarivo**
-Licence en Informatique
+Licence en Informatique (diplôme en cours d'obtention)
 
 **2023**
 **Lycée Sainte Chantal Soanierana**
@@ -25,9 +25,10 @@ Baccalauréat scientifique — mention Bien
 
 ## Compétences
 
-- Java, PHP, SQL
-- Spring Boot, Vue.js
-- PostgreSQL, MySQL
+- Java, Python, PHP, JavaScript, SQL
+- Spring Boot, Django, Node.js / Express
+- Vue.js 3, Pinia, HTML / CSS, Ionic, Firebase
+- PostgreSQL, MySQL, SQLite
 - Git, GitHub, Postman
 - Conception UML, API REST
 - Travail en équipe (Git flow)
@@ -37,6 +38,15 @@ Baccalauréat scientifique — mention Bien
 - **Malagasy** — Langue maternelle
 - **Français** — Avancé
 - **Anglais** — Intermédiaire
+
+## Expérience professionnelle
+
+### Développeur web — S2M, Ankorondrano
+*Stage · 3 mois · Août - Novembre 2026*
+
+Développement d'un module de gestion des bons de sortie, du passage au transit et de la réception des marchandises.
+
+**Stack :** Python, Django, HTML, CSS, JavaScript
 
 ## Projets Académiques
 
@@ -76,4 +86,4 @@ Application RH/paie intégrée à l'ERP Dolibarr : calcul des salaires jour par 
 
 ## Centres d'intérêt
 
-Membre du club de natation de l'IT University · Basketball · Lecture
+Veille technologique · Basketball · Lecture
