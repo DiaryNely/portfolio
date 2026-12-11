@@ -972,6 +972,37 @@ kbd {
 .keys__combo { display: inline-flex; gap: 0.25rem; flex: none; }
 
 /* ============================================================
+   Consentement — capteurs de mouvement
+   ============================================================ */
+
+.motion {
+  position: fixed; left: 50%; bottom: clamp(0.75rem, 2.5vw, 1.5rem);
+  z-index: 340; width: min(620px, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 0.75rem 1.25rem; padding: 0.95rem 1.1rem;
+  border: 1px solid var(--line); border-radius: var(--r-card);
+  background: var(--card); box-shadow: var(--shadow-lg);
+}
+.motion[hidden] { display: none; }
+.motion__text { flex: 1 1 260px; margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.motion__text strong { display: block; margin-bottom: 0.15rem; font-weight: 600; color: var(--ink); }
+.motion__acts { display: flex; gap: 0.5rem; margin-left: auto; }
+.motion__btn { padding: 0.55rem 0.95rem; font-size: 0.875rem; }
+.motion__btn[disabled] { opacity: 0.5; pointer-events: none; }
+
+@media (max-width: 479px) {
+  .motion { left: 0.5rem; right: 0.5rem; width: auto; transform: none; bottom: 0.5rem; }
+  .motion__acts { width: 100%; }
+  .motion__btn { flex: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion { animation: motion-in 380ms var(--ease-out) both; }
+  @keyframes motion-in { from { opacity: 0; } }
+}
+
+/* ============================================================
    Animations d'entrée
    ============================================================ */
 

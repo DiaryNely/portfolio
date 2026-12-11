@@ -1,4 +1,36 @@
-.agents
-.claude
+# Site statique déployé sur Cloudflare Pages (racine = dossier publié).
+# Ne sont suivis que les fichiers nécessaires au fonctionnement du site
+# et à la reconstruction du badge 3D (src/ + package.json).
+
+# --- Dépendances et sorties d'outils ---
 node_modules/
-/hasiniaina.is-a.dev-audit
+__pycache__/
+*.pyc
+graphify-out/
+/hasiniaina.is-a.dev-audit/
+
+# --- Outils / agents IA, éditeur, OS ---
+.agents/
+.claude/
+.freebuff/
+.vscode/
+.idea/
+skills-lock.json
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# --- Hors site : outils de dev, anciennes versions, documents source ---
+/serve.py
+/v1/
+/Nely Hasiniaina Diary.pdf
+/Nely_Hasiniaina_Diary_CV.md
+
+# --- Assets non référencés par le site ---
+/assets/hero3d.js
+/assets/diary.webp
+/assets/portrait.jpg
+/assets/captures/rh-*
+/assets/captures/signalement-*
+/assets/captures/taxi-*

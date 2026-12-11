@@ -2,6 +2,7 @@
   "name": "portfolio",
   "private": true,
   "scripts": {
+    "build:seo": "node scripts/seo.mjs",
     "build:lanyard": "esbuild src/lanyard/main.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --define:process.env.NODE_ENV=\\\"production\\\" --loader:.css=empty --legal-comments=eof --outfile=assets/lanyard.bundle.js"
   },
   "devDependencies": {

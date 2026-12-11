@@ -3,26 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nely Hasiniaina Diary - Portfolio</title>
-<meta name="description" content="Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo, présenté comme un navigateur : onglets À propos, Projets et Contact.">
+<title>Nely Hasiniaina Diary - Développeur full-stack junior | Portfolio</title>
+<meta name="description" content="Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo (Java, Spring Boot, Vue, Node.js). Projets, parcours et CV, à la recherche d'un emploi en développement logiciel.">
 <meta name="author" content="Nely Hasiniaina Diary">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="theme-color" content="#e8ecf4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#07080c" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hasiniaina.is-a.dev/">
+<meta name="google-site-verification" content="-CNH8sEmeG4TzYB0MRXWAt6tiaBhWPRHnsJbVvsPbn4">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nely Hasiniaina Diary - Portfolio">
-<meta property="og:description" content="Portfolio interactif façon navigateur. Développeur full-stack junior à Antananarivo, à la recherche d'un emploi.">
-<meta property="og:image" content="https://hasiniaina.is-a.dev/assets/diary.png">
+<meta property="og:site_name" content="Nely Hasiniaina Diary">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Nely Hasiniaina Diary - Développeur full-stack junior | Portfolio">
+<meta property="og:description" content="Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo. Projets, parcours et CV.">
 <meta property="og:url" content="https://hasiniaina.is-a.dev/">
-<meta name="keywords" content="portfolio, développeur full-stack, informatique, Antananarivo, emploi, projets">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<link rel="canonical" href="https://hasiniaina.is-a.dev/">
-<meta name="language" content="fr-FR">
-<meta name="revisit-after" content="7 days">
-<link rel="alternate" hreflang="fr" href="https://hasiniaina.is-a.dev/">
-<meta name="google-site-verification" content="-CNH8sEmeG4TzYB0MRXWAt6tiaBhWPRHnsJbVvsPbn4" />
+<meta property="og:image" content="https://hasiniaina.is-a.dev/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nely Hasiniaina Diary, développeur full-stack junior, en costume sur fond sombre">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nely Hasiniaina Diary - Développeur full-stack junior | Portfolio">
+<meta name="twitter:description" content="Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo. Projets, parcours et CV.">
+<meta name="twitter:image" content="https://hasiniaina.is-a.dev/assets/og.png">
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><text x='16' y='22' font-family='sans-serif' font-size='16' font-weight='600' fill='%23fff' text-anchor='middle'>N</text></svg>">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
 <link rel="preload" href="assets/lanyard/card-front.jpg" as="image" crossorigin fetchpriority="high">
 <link rel="preload" href="assets/fonts/geist-600-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,6 +43,8 @@
   "name": "Nely Hasiniaina Diary",
   "url": "https://hasiniaina.is-a.dev/",
   "image": "https://hasiniaina.is-a.dev/assets/diary.png",
+  "email": "mailto:hasiniaina.nely@gmail.com",
+  "knowsAbout": ["Java", "Spring Boot", "Vue.js", "Node.js", "JavaScript", "Développement web full-stack"],
   "jobTitle": "Développeur full-stack junior",
   "description": "Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo, à la recherche d'un emploi en développement logiciel.",
   "homeLocation": {
@@ -55,6 +64,14 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://hasiniaina.is-a.dev/#website",
+      "url": "https://hasiniaina.is-a.dev/",
+      "name": "Nely Hasiniaina Diary - Portfolio",
+      "inLanguage": "fr-FR",
+      "publisher": { "@id": "https://hasiniaina.is-a.dev/#person" }
+    },
     {
       "@type": "SoftwareSourceCode",
       "name": "Signalement routier",
@@ -136,24 +153,6 @@
     var t = localStorage.getItem("theme");
     if (t === "dark" || t === "light") d.setAttribute("data-theme", t);
   } catch (e) {}
-})();
-</script>
-<script>
-// Gestion dynamique des URLs canoniques pour SPA
-(function() {
-  function updateCanonical() {
-    var path = window.location.pathname || '/';
-    var canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = 'https://hasiniaina.is-a.dev' + path;
-  }
-  updateCanonical();
-  window.addEventListener("popstate", updateCanonical);
-  window.addEventListener("pushstate", updateCanonical);
 })();
 </script>
 </head>
@@ -251,7 +250,7 @@
     <main class="view" id="view" data-view>
 
       <!-- À propos -->
-      <section class="panel on" id="panel-a-propos" role="tabpanel" data-title="À propos" data-url="hasiniaina.is-a.dev/a-propos">
+      <section class="panel on" id="panel-a-propos" role="tabpanel" data-doc-title="Nely Hasiniaina Diary - Développeur full-stack junior | Portfolio" data-doc-desc="Portfolio de Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo (Java, Spring Boot, Vue, Node.js). Projets, parcours et CV, à la recherche d'un emploi en développement logiciel." data-title="À propos" data-url="hasiniaina.is-a.dev/a-propos">
         <div class="wrap hero" data-scene>
           <div class="scene__canvas" aria-hidden="true"></div>
           <div>
@@ -417,7 +416,7 @@
       </section>
 
       <!-- Projets -->
-      <section class="panel" id="panel-projets" role="tabpanel" data-title="Projets" data-url="hasiniaina.is-a.dev/projets">
+      <section class="panel" id="panel-projets" role="tabpanel" data-doc-title="Projets de Nely Hasiniaina Diary - Applications web full-stack" data-doc-desc="Sept projets menés de bout en bout : signalement routier, GLPI, taxi-brousse, RH et paie sur Dolibarr, bons de sortie. Java, Spring Boot, Vue 3, Node.js." data-title="Projets" data-url="hasiniaina.is-a.dev/projets">
         <div class="wrap projects">
           <h2 class="h-sect rv">Expérience professionnelle</h2>
           <p class="lead rv" style="--d:80ms">
@@ -482,7 +481,7 @@
       </section>
 
       <!-- Contact -->
-      <section class="panel" id="panel-contact" role="tabpanel" data-title="Contact" data-url="hasiniaina.is-a.dev/contact">
+      <section class="panel" id="panel-contact" role="tabpanel" data-doc-title="Contact - Nely Hasiniaina Diary, développeur full-stack junior" data-doc-desc="Contactez Nely Hasiniaina Diary, développeur full-stack junior à Antananarivo, pour un poste, un projet ou une question. Réponse rapide." data-title="Contact" data-url="hasiniaina.is-a.dev/contact">
         <div class="wrap contact">
           <h2 class="rv">Construisons quelque chose.</h2>
           <p class="lead rv" style="--d:90ms">
@@ -559,7 +558,7 @@
       </section>
 
       <!-- Détails projets -->
-      <section class="panel" id="panel-bons-de-sortie" role="tabpanel" data-title="Bons de sortie" data-url="hasiniaina.is-a.dev/projets/bons-de-sortie" data-dyn>
+      <section class="panel" id="panel-bons-de-sortie" role="tabpanel" data-doc-title="Gestion des bons de sortie - Projet de stage chez S2M | Nely Hasiniaina Diary" data-doc-desc="Module intégré à S2M-WEB, développé pendant mon stage chez S2M : traçabilité du matériel de la demande à sa réception ou son retour, entre magasins comme vers des bénéficiaires externes." data-title="Bons de sortie" data-url="hasiniaina.is-a.dev/projets/bons-de-sortie" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
             <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
@@ -618,7 +617,7 @@
         </div>
       </section>
 
-      <section class="panel" id="panel-signalement-routier" role="tabpanel" data-title="Signalement routier" data-url="hasiniaina.is-a.dev/projets/signalement-routier" data-dyn>
+      <section class="panel" id="panel-signalement-routier" role="tabpanel" data-doc-title="Signalement routier - Application web et mobile | Nely Hasiniaina Diary" data-doc-desc="Plateforme web et mobile de signalement des incidents routiers : déclaration géolocalisée, tableau de bord administrateur (Java, Spring Boot, Vue.js, Ionic, Firebase)." data-title="Signalement routier" data-url="hasiniaina.is-a.dev/projets/signalement-routier" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
             <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
@@ -666,7 +665,7 @@
         </div>
       </section>
 
-      <section class="panel" id="panel-taxi-brousse" role="tabpanel" data-title="Taxi-brousse" data-url="hasiniaina.is-a.dev/projets/taxi-brousse" data-dyn>
+      <section class="panel" id="panel-taxi-brousse" role="tabpanel" data-doc-title="Coopérative taxi-brousse - Gestion de réservations | Nely Hasiniaina Diary" data-doc-desc="Application de gestion d'une coopérative de transport : réservations, affectation des passagers aux trajets et suivi des paiements, sur un modèle relationnel complet." data-title="Taxi-brousse" data-url="hasiniaina.is-a.dev/projets/taxi-brousse" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
             <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
@@ -714,7 +713,7 @@
         </div>
       </section>
 
-      <section class="panel" id="panel-glpi" role="tabpanel" data-title="Tickets GLPI" data-url="hasiniaina.is-a.dev/projets/glpi" data-dyn>
+      <section class="panel" id="panel-glpi" role="tabpanel" data-doc-title="Tickets et inventaire GLPI - Kanban et import CSV/ZIP | Nely Hasiniaina Diary" data-doc-desc="Application full-stack sur l'API REST de GLPI : tickets du support en Kanban, inventaire du parc IT et imports transactionnels de fichiers CSV et ZIP." data-title="Tickets GLPI" data-url="hasiniaina.is-a.dev/projets/glpi" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
             <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
@@ -760,7 +759,7 @@
         </div>
       </section>
 
-      <section class="panel" id="panel-rh-paie" role="tabpanel" data-title="RH &amp; paie" data-url="hasiniaina.is-a.dev/projets/rh-paie" data-dyn>
+      <section class="panel" id="panel-rh-paie" role="tabpanel" data-doc-title="RH et paie sur Dolibarr - Calcul des salaires | Nely Hasiniaina Diary" data-doc-desc="Application RH et paie intégrée à l'ERP Dolibarr : salaires calculés jour par jour avec jours fériés et majorations, données importées par lots CSV et ZIP." data-title="RH &amp; paie" data-url="hasiniaina.is-a.dev/projets/rh-paie" data-dyn>
         <div class="wrap proj">
           <a class="proj__back" href="/projets" data-open="projets">
             <svg class="icon flip" aria-hidden="true"><use href="#i-arrow-right"/></svg>Tous les projets
@@ -833,6 +832,19 @@
   </div>
 </div>
 
+<!-- Consentement : capteurs de mouvement (accéléromètre / gyroscope) -->
+<div class="motion" data-motion role="dialog" aria-labelledby="motion-title" aria-describedby="motion-desc" hidden>
+  <p class="motion__text" id="motion-desc">
+    <strong id="motion-title">Inclinez ou secouez votre téléphone</strong>
+    Autorisez les capteurs de mouvement pour faire réagir le badge
+    quand vous inclinez ou secouez l'appareil. Aucune donnée n'est enregistrée ni envoyée.
+  </p>
+  <div class="motion__acts">
+    <button class="btn btn--primary motion__btn" type="button" data-motion-accept>Autoriser</button>
+    <button class="btn btn--ghost motion__btn" type="button" data-motion-deny>Non merci</button>
+  </div>
+</div>
+
 <!-- Palette de commandes -->
 <div class="pal" data-pal role="dialog" aria-modal="true" aria-label="Palette de commandes">
   <div class="pal__box">
@@ -900,6 +912,10 @@
 </script>
 <script src="assets/app.js" defer></script>
 <script src="assets/lanyard-loader.js" defer></script>
+<!-- Flocons de neige : désactiver en passant WINTER à false dans assets/snow.js,
+     ou en supprimant la ligne ci-dessous après les fêtes. -->
+<!-- <script src="assets/snow.js" defer></script> -->
+<script src="assets/motion.js" defer></script>
 <script type="module" src="assets/scene3d.js"></script>
 </body>
 </html>

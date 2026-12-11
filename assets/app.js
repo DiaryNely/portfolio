@@ -47,6 +47,7 @@
       id: id, el: p,
       title: (p.getAttribute("data-title") || id).replace(/&amp;/g, "&"),
       url: p.getAttribute("data-url") || "hasiniaina.is-a.dev/" + id,
+      docTitle: (p.getAttribute("data-doc-title") || "").replace(/&amp;/g, "&"),
       dyn: p.hasAttribute("data-dyn")
     };
   });
@@ -289,7 +290,7 @@
     runLoad(id);
     view.scrollTop = opts.force ? 0 : (scrollPos[id] || 0);
     setOmniURL(panels[id].url);
-    document.title = panels[id].title + " - Nely Hasiniaina Diary";
+    document.title = panels[id].docTitle || (panels[id].title + " - Nely Hasiniaina Diary");
 
     var t = tabEl(id);
     if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });

@@ -614,8 +614,10 @@ const stepSimulation = (sim, dt, physics, time) => {
   const steps = Math.max(1, Math.ceil(dt / MAX_STEP - 1e-6));
   const h = dt / steps;
   const { nodes, previous, velocities, body } = sim;
-  const windX = physics.breeze * (Math.sin(time * 0.53) * 0.7 + Math.sin(time * 1.31 + 1.7) * 0.3) * 3;
-  const windZ = physics.breeze * Math.sin(time * 0.37 + 0.6) * 2;
+  const tiltX = physics.tiltX || 0; // inclinaison du téléphone, voir assets/motion.js
+  const tiltZ = physics.tiltZ || 0;
+  const windX = physics.breeze * (Math.sin(time * 0.53) * 0.7 + Math.sin(time * 1.31 + 1.7) * 0.3) * 3 + tiltX;
+  const windZ = physics.breeze * Math.sin(time * 0.37 + 0.6) * 2 + tiltZ;
   const grab = sim.grab;
   const pin = scratch.pin;
   const nodeDrag = Math.exp(-physics.nodeDrag * h);
@@ -1158,6 +1160,7 @@ const Lanyard = ({
 
     const physics = () => {
       const s = settingsRef.current;
+      const tilt = window.__tilt;
       const gravity = 40 * clamp(s.gravity, 0, 3);
       const weight = Math.max(gravity, 20);
       const springy = clamp(s.elasticity, 0, 1);
@@ -1179,7 +1182,10 @@ const Lanyard = ({
         twistDamping: 3,
         grip: 40,
         gripDamping: 6,
-        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1)
+        breeze: reducedMotion ? 0 : clamp(s.breeze, 0, 1),
+        // Inclinaison du téléphone (assets/motion.js) : un léger vent latéral.
+        tiltX: tilt && !reducedMotion ? clamp(tilt.x, -1, 1) * 7 : 0,
+        tiltZ: tilt && !reducedMotion ? clamp(tilt.y, -1, 1) * 4 : 0
       };
     };
 
@@ -1198,7 +1204,8 @@ const Lanyard = ({
         placeHanging(sim, layout, false);
       }
       render();
-      const resting = sim.calm > 1.2 && !sim.grab && current.breeze === 0;
+      const resting =
+        sim.calm > 1.2 && !sim.grab && current.breeze === 0 && !current.tiltX && !current.tiltZ;
       if (visible && !resting) raf = requestAnimationFrame(tick);
     };
 
@@ -1356,11 +1363,28 @@ const Lanyard = ({
     };
     document.addEventListener('visibilitychange', onVisibility);
 
+    // Secousse du téléphone (assets/motion.js) : une impulsion sur la carte.
+    const onShake = event => {
+      if (reducedMotion || !alive || sim.grab) return;
+      const power = clamp(event.detail?.power ?? 0.6, 0.2, 1);
+      const dir = event.detail?.dir || (Math.random() < 0.5 ? -1 : 1);
+      const body = sim.body;
+      body.velocity.x += dir * (14 + Math.random() * 6) * power;
+      body.velocity.z += (Math.random() - 0.5) * 10 * power;
+      body.velocity.y += 4 * power;
+      body.angular.z -= dir * 6 * power;
+      body.angular.y += (Math.random() - 0.5) * 8 * power;
+      sim.calm = 0;
+      start();
+    };
+    window.addEventListener('badge:shake', onShake);
+
     applyRef.current = apply;
     resize();
 
     return () => {
       alive = false;
+      window.removeEventListener('badge:shake', onShake);
       cancelAnimationFrame(raf);
       applyRef.current = null;
       resizeObserver.disconnect();

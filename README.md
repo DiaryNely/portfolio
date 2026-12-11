@@ -17,9 +17,13 @@ et la barre d'adresse, la palette de commandes (`Ctrl` + `K`) et les raccourcis 
 reproduisent l'expérience d'un vrai navigateur. Scène 3D d'accueil en WebGL (Three.js),
 thème clair/sombre, réordonnancement des onglets au glisser, restauration de session.
 
-Aucune étape de build : ouvrir `index.html` suffit (un simple serveur statique évite les
-restrictions de module sur `file://`, par exemple `py -3 serve.py`). L'ancienne
-version linéaire du portfolio reste consultable dans [`v1/`](v1/index.html).
+Les pages indexables (`projets.html`, `contact.html`, `glpi.html`...) et `sitemap.xml` sont générées
+depuis `index.html` par `npm run build:seo` (titre, description et canonical propres à chaque URL) : à relancer
+après toute modification des attributs `data-doc-*` ou de l'en-tête de `index.html`, puis à commiter le résultat.
+
+Aucune autre étape de build : ouvrir `index.html` suffit (un simple serveur statique évite les
+restrictions de module sur `file://`, par exemple `py -3 -m http.server`). Le site est
+statique et se déploie tel quel sur Cloudflare Pages (commande de build vide, dossier de sortie : la racine).
 
 La photo d'accueil est un badge 3D suspendu ([Lanyard de React Bits](https://reactbits.dev/components/lanyard)),
 compilé d'avance dans `assets/lanyard.bundle.js`. Il n'y a donc rien à compiler pour lancer le site.

@@ -1,9 +1,6 @@
-/a-propos  /  200
-/projets  /  200
-/contact  /  200
+# Les pages indexables (/projets, /contact, /glpi, ...) sont de vrais fichiers .html
+# générés par scripts/seo.mjs : Cloudflare Pages les sert sans réécriture.
+# /a-propos est le contenu de l'accueil : redirection permanente pour éviter le doublon.
+/a-propos  /  301
+# Onglet interne de l'application, non indexé (voir _headers)
 /nouvel-onglet  /  200
-/bons-de-sortie  /  200
-/signalement-routier  /  200
-/taxi-brousse  /  200
-/glpi  /  200
-/rh-paie  /  200
