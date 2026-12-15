@@ -3,7 +3,7 @@
 **Développeur full-stack junior. Je cherche un emploi en développement logiciel.**
 
 En fin de licence en informatique à l'IT University d'Antananarivo (diplôme en cours
-d'obtention), avec un premier stage de 3 mois chez S2M, je mène mes projets de bout en bout : conception UML, modèle de données, API REST,
+d'obtention), avec un premier stage de 4 mois chez S2M, je mène mes projets de bout en bout : conception UML, modèle de données, API REST,
 écrans utilisateur. Ce dépôt contient mon portfolio ; tout ce qui suit se retrouve
 en détail sur le site.
 
@@ -41,7 +41,7 @@ Les images du badge sont dans `assets/lanyard/`. Le composant a été adapté (p
 
 ## Expérience professionnelle
 
-**Développeur web, stage de 3 mois** · S2M, Ankorondrano · août - novembre 2026
+**Développeur web, stage de 4 mois** · S2M, Ankorondrano · 10 août - 15 décembre 2026
 
 Développement d'un module de gestion des bons de sortie, du passage au transit et de la
 réception des marchandises. Stack : Python, Django, HTML, CSS, JavaScript.
