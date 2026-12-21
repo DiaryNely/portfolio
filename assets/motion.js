@@ -6,8 +6,8 @@
    "motion-consent") : il n'est jamais redemandé.
 
    L'inclinaison est publiée dans window.__tilt = { x, y }
-   (valeurs lissées entre -1 et 1) et lue par les flocons
-   (assets/snow.js) ainsi que par le badge 3D.
+   (valeurs lissées entre -1 et 1) et lue par
+   le badge 3D.
 
    Une secousse du téléphone (événement devicemotion) déclenche
    l'événement "badge:shake" { detail: { power, dir } } que le badge 3D
@@ -98,7 +98,7 @@
   }
 
   function pump() {
-    // Lissage : le capteur est bruité, sans filtre les flocons tremblent.
+    // Lissage : le capteur est bruité, sans filtre le badge tremble.
     smoothX += (rawX - smoothX) * 0.12;
     smoothY += (rawY - smoothY) * 0.12;
     tilt.x = Math.round(smoothX * 1000) / 1000;
